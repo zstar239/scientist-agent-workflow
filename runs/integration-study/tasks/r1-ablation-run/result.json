@@ -1,0 +1,30 @@
+{
+  "actual_total_calls": {
+    "iid_uniform": 2048,
+    "stratified_uniform": 2048
+  },
+  "artifact_sha256": {
+    "artifacts/stress-iid_uniform.json": "30fac83182e8e5d7744ef54ea1b08ab707c23eee453921e918dccbef45786c42",
+    "artifacts/stress-stratified_uniform.json": "ec712c3b8a0e74312a652b9e48b5b316e77cf32724a279623b1489383f69dec1"
+  },
+  "artifacts": [
+    "artifacts/stress-iid_uniform.json",
+    "artifacts/stress-stratified_uniform.json"
+  ],
+  "evidence": [
+    "r1-ablation-plan"
+  ],
+  "frozen_hashes": {
+    "artifacts/design.json": "3ebfe70c0c5fe6d5ff05bf5a3bde4d722cca73d556f6908206f55eb378ff6fcf",
+    "artifacts/integration.py": "6a97930b22477adc384f6cb8da36f918aa5cb0f294b7a29def5e5aa6993f993b"
+  },
+  "means": {
+    "iid_uniform": 0.09116701448033344,
+    "stratified_uniform": 0.10202510421061696
+  },
+  "paired_baseline_minus_candidate": -0.010858089730283524,
+  "per_method_units": 64,
+  "per_row_calls": 32,
+  "runtime": "3.14.7",
+  "summary": "Ran both frozen estimators on the grid-frequency cosine with the 64 registered seed pairs; attached raw records for independent interpretation."
+}

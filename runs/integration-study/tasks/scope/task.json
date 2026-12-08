@@ -1,0 +1,21 @@
+{
+  "id": "scope",
+  "stage": "limitations",
+  "model": null,
+  "split": null,
+  "depends": [],
+  "inputs": {
+    "assignment": "Find primary sources, define an answerable question and identify limitations.",
+    "materials": [],
+    "max_candidates": 2,
+    "max_rounds": 2,
+    "review_rounds": 2,
+    "study_version": 2,
+    "topic": "At a fixed function-evaluation budget, how can we reduce error in one-dimensional numerical integration?"
+  },
+  "status": "done",
+  "worker": "scope-researcher",
+  "error": null,
+  "attempt": 1,
+  "role": "limitation_extractor"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "r1-revision-1",
+  "stage": "revision",
+  "model": null,
+  "split": null,
+  "depends": [
+    "r1-rebuttal-1"
+  ],
+  "inputs": {
+    "assignment": "Update the manuscript and attach the revised report."
+  },
+  "status": "done",
+  "worker": "integration-writer",
+  "error": null,
+  "attempt": 1,
+  "role": "writer"
+}

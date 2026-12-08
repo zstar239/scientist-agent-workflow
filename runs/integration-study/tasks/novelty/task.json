@@ -1,0 +1,18 @@
+{
+  "id": "novelty",
+  "stage": "novelty",
+  "model": null,
+  "split": null,
+  "depends": [
+    "hypotheses",
+    "scope"
+  ],
+  "inputs": {
+    "assignment": "Compare hypotheses with primary work and distinguish replication from novelty."
+  },
+  "status": "done",
+  "worker": "prior-art-checker",
+  "error": null,
+  "attempt": 1,
+  "role": "novelty_checker"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "r1-ablation-run",
+  "stage": "ablation_run",
+  "model": null,
+  "split": null,
+  "depends": [
+    "r1-ablation-plan"
+  ],
+  "inputs": {
+    "assignment": "Run the test and attach its observations and reproducible code."
+  },
+  "status": "done",
+  "worker": "stress-engineer",
+  "error": null,
+  "attempt": 1,
+  "role": "experiment_engineer"
+}

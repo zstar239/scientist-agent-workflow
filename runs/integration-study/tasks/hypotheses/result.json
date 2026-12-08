@@ -1,0 +1,27 @@
+{
+  "artifact_sha256": {
+    "artifacts/design.json": "3ebfe70c0c5fe6d5ff05bf5a3bde4d722cca73d556f6908206f55eb378ff6fcf",
+    "artifacts/integration.py": "6a97930b22477adc384f6cb8da36f918aa5cb0f294b7a29def5e5aa6993f993b"
+  },
+  "artifacts": [
+    "artifacts/design.json",
+    "artifacts/integration.py"
+  ],
+  "boundary": "Since cos(2*pi*32*(j+U)/32)=cos(2*pi*U), each stratum samples one full cycle. Under independent ideal uniforms each estimate has the same distribution as the iid estimate; a nonzero finite empirical difference is expected. Report the signed paired gain and the two MAEs. Treat it as a diagnostic of scope, with no equivalence or significance claim.",
+  "budget": "Main 3 functions x 64 seeds x 32 calls x 2 methods = 12288 calls. Stress 1 function x 64 seeds x 32 calls x 2 methods = 4096 separate calls. Single fixed panel; no tuning, new seeds or holdout planned.",
+  "evidence": [
+    "verify"
+  ],
+  "falsification": "Gain below +0.005 fails the prespecified main target. A gain at or below -0.005 is practically adverse.",
+  "main_hypothesis": "One independent uniform draw per equal-width stratum will reduce pooled mean absolute error by at least 0.005 relative to iid uniform sampling on the main panel. For the grid-frequency cosine, the two estimates instead have the same distribution.",
+  "method_identifiers": [
+    "iid_uniform",
+    "stratified_uniform"
+  ],
+  "protocol": [
+    "Every row must have exactly 32 actual function evaluations; any violation invalidates the comparison.",
+    "Exactly the prespecified function/seed IDs must appear once per method per group.",
+    "Analytical reference integrals are used only to compute error after each estimate."
+  ],
+  "summary": "Propose a paired replication of equal-width stratified versus iid quadrature at 32 calls. Register a practical MAE improvement target of 0.005 on three functions, with the matching-frequency cosine evaluated as a separate counterexample."
+}

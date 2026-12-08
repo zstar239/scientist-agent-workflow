@@ -1,0 +1,19 @@
+{
+  "artifact_sha256": {},
+  "artifacts": [],
+  "checks": [
+    "A line-level manuscript diff changes only the opening paragraph. The numerical, analytical and limitation statements match the reviewed draft.",
+    "Verified draft and revision artifact hashes against the corresponding ledger results, together with frozen design and code hashes and both stress-data hashes.",
+    "The citation targets match the first draft and all 14 local link occurrences resolve. Recomputed the four pooled MAEs directly from the data, matching the printed 0.052607, 0.004139, 0.091167 and 0.102025."
+  ],
+  "evidence": [
+    "r1-revision-1"
+  ],
+  "needs_experiment": false,
+  "resolved_comments": [
+    "P1"
+  ],
+  "scope": "The result concerns three prespecified functions at 32 calls and one separately reported cosine stress case; no additional experiment is needed for the claim.",
+  "summary": "Accepted after minor revision. REPORT-final.md now explicitly identifies the project maintainer as selecting the integration topic for a workflow acceptance exercise and gives the sole question passed to the system.",
+  "verdict": "Accept"
+}

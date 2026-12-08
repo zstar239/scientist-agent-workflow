@@ -1,7 +1,7 @@
 # 来源与许可
 
-本项目的原创程序、说明和角色配置以根目录 LICENSE 中的 MIT 条款提供。数据另有署名和许可要求。
+项目原创程序、角色配置及说明采用根目录的 MIT 许可。不同研究采用的论文、数据、平台和其他材料分别按其来源处理。[软件许可](LICENSE)
 
-- Wine 数据集来自 UCI Machine Learning Repository，按 CC BY 4.0 提供。可在离线环境使用本仓库内的数据副本，保留来源、署名和许可。实验的预测与划分由本项目生成。[UCI Wine 数据集及署名](https://archive.ics.uci.edu/dataset/109/wine) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- 科研流程参考 Nam 等人的 ScientistTwo。角色说明、工作流程序和 Wine 实验是本项目的独立实现。[ScientistTwo 论文](https://arxiv.org/abs/2609.19644)
-- Codex 与 Google Antigravity 是运行本工作流的第三方产品。归档包含本项目的角色配置；使用平台服务时遵循对应平台的使用条款。[OpenAI 子 Agent 文档](https://learn.chatgpt.com/docs/agent-configuration/subagents) · [Google 子 Agent 文档](https://antigravity.google/docs/subagents/)
+- 科研流程参考 Nam 等人的 ScientistTwo。这里的实现覆盖用户指定课题的原生派单、实验比较、消融与模拟审稿。数值积分案例按其运行记录中的原始来源界定已有方法。工作流实现和所得示例观测均可在项目内检查。[ScientistTwo 论文](https://arxiv.org/abs/2609.19644) · [积分研究来源与证据](runs/integration-study/)
+- Codex 与 Google Antigravity 为第三方产品。本仓库提供两套项目角色配置；使用对应宿主和服务时适用其产品条款。[OpenAI 子 Agent 文档](https://learn.chatgpt.com/docs/agent-configuration/subagents) · [Antigravity 子 Agent 文档](https://antigravity.google/docs/subagents/)
+- Wine 回归样例使用 UCI Machine Learning Repository 分发的 Wine 数据，采用 CC BY 4.0。随包保留原数据、署名、来源和许可。示例划分和预测由本项目生成。[数据出处与署名](examples/wine/PROVENANCE.md) · [UCI Wine](https://archive.ics.uci.edu/dataset/109/wine) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

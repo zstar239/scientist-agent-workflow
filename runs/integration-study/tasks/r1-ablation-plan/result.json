@@ -1,0 +1,12 @@
+{
+  "alternative": "A persistent distributional advantage would contradict this derivation or indicate an implementation difference. A nonzero observed difference over 64 paired pseudorandom seeds is possible under identical marginal laws. No equivalence margin or significance test is registered for stress, and the main thresholds do not apply.",
+  "analytical_prediction": "For stratified nodes (j+U_j)/32, cosine values reduce to cos(2*pi*U_j). For iid uniform nodes, the fractional parts of 32*U_j are independent uniforms. Under ideal independent draws, both 32-value vectors, their sample means and their absolute errors therefore have identical marginal laws.",
+  "artifact_sha256": {},
+  "artifacts": [],
+  "control": "Methods differ only in their sampling locations (iid versus one independent point per equal-width stratum). Exactly 32 integrand calls and paired seeds 3000-3063 per method.",
+  "endpoint": "Two MAEs across 64 rows and mean of paired baseline minus candidate absolute errors in original integral units.",
+  "evidence": [
+    "r1-selection"
+  ],
+  "summary": "Use the preregistered stress group as a mechanism sensitivity check: grid_cosine integrates to zero and completes one period in every stratum. Compare both frozen sampling rules without changing the main selection."
+}

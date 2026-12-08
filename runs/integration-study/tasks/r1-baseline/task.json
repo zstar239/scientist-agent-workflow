@@ -1,0 +1,15 @@
+{
+  "id": "r1-baseline",
+  "stage": "baseline",
+  "model": "iid_uniform",
+  "split": "validation",
+  "depends": [
+    "r1-protocol"
+  ],
+  "inputs": {},
+  "status": "done",
+  "worker": "mc-baseline",
+  "error": null,
+  "attempt": 1,
+  "role": "experiment_engineer"
+}

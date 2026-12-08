@@ -1,0 +1,67 @@
+{
+  "question": "At 32 calls per estimate, does equal-width stratification reduce mean absolute integration error on a prespecified one-dimensional function panel?",
+  "hypothesis": "One independent uniform draw per equal-width stratum will reduce pooled mean absolute error by at least 0.005 relative to iid uniform sampling on the main panel. For the grid-frequency cosine, the two estimates instead have the same distribution.",
+  "baseline": "iid_uniform",
+  "candidates": [
+    "stratified_uniform"
+  ],
+  "design": "On [0,1], pair each function and pseudorandom seed across methods. The two methods use the same 32 base uniform draws, independently regenerated per unit. Compare main only. Report MAE by function and the unweighted mean across all 192 main rows of each method. Assess stress separately; it does not enter selection.",
+  "metrics": {
+    "mean_absolute_error": {
+      "direction": "minimize",
+      "unit": "absolute integral error"
+    },
+    "calls": {
+      "direction": "minimize",
+      "unit": "integrand evaluations per estimate"
+    }
+  },
+  "primary_metric": "mean_absolute_error",
+  "good_delta": 0.005,
+  "bad_delta": -0.005,
+  "unit_metric": "Each row stores one absolute error; its arithmetic mean across units is the MAE. Gain = baseline mean minus candidate mean. Good at or above +0.005, Bad at or below -0.005, Engineer otherwise. The margins are practical thresholds on this panel; they are not statistical significance tests.",
+  "n": 32,
+  "replicates": 64,
+  "seed_rule": "For a function with seed_start=s, use the 64 consecutive integer seeds s to s+63, inclusive, and pair methods on each actual seed. Unit ID is function/seed. Each unit uses its own Python random.Random instance.",
+  "groups": {
+    "main": [
+      "square",
+      "arch",
+      "step037"
+    ],
+    "stress": [
+      "grid_cosine"
+    ]
+  },
+  "functions": {
+    "square": {
+      "formula": "x**2",
+      "exact": "1/3",
+      "seed_start": 0
+    },
+    "arch": {
+      "formula": "4*x*(1-x)",
+      "exact": "2/3",
+      "seed_start": 1000
+    },
+    "step037": {
+      "formula": "1 if x >= 0.37 else 0",
+      "exact": "0.63",
+      "seed_start": 2000
+    },
+    "grid_cosine": {
+      "formula": "cos(2*pi*32*x)",
+      "exact": "0",
+      "seed_start": 3000
+    }
+  },
+  "constraints": [
+    "Every row must have exactly 32 actual function evaluations; any violation invalidates the comparison.",
+    "Exactly the prespecified function/seed IDs must appear once per method per group.",
+    "Analytical reference integrals are used only to compute error after each estimate."
+  ],
+  "mechanism": "Both methods estimate the integral with a plain arithmetic mean. The only manipulated factor is the location of the draws. Independent jitter spreads the sampling effort across the full interval and can reduce variation between repeated estimates when stratum means differ.",
+  "stress_interpretation": "Since cos(2*pi*32*(j+U)/32)=cos(2*pi*U), each stratum samples one full cycle. Under independent ideal uniforms each estimate has the same distribution as the iid estimate; a nonzero finite empirical difference is expected. Report the signed paired gain and the two MAEs. Treat it as a diagnostic of scope, with no equivalence or significance claim.",
+  "budget": "Main 3 functions x 64 seeds x 32 calls x 2 methods = 12288 calls. Stress 1 function x 64 seeds x 32 calls x 2 methods = 4096 separate calls. Single fixed panel; no tuning, new seeds or holdout planned.",
+  "scope": "Established randomized one-dimensional quadrature rules on this fixed panel. No claim about optimality over all integration algorithms, a novel estimator, or generalization beyond these functions."
+}

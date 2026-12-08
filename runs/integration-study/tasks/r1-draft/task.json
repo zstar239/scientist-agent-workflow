@@ -1,0 +1,17 @@
+{
+  "id": "r1-draft",
+  "stage": "draft",
+  "model": null,
+  "split": null,
+  "depends": [
+    "r1-ablation-review"
+  ],
+  "inputs": {
+    "assignment": "Write a research report with citations, measurements and limits; attach its path."
+  },
+  "status": "done",
+  "worker": "integration-writer",
+  "error": null,
+  "attempt": 1,
+  "role": "writer"
+}

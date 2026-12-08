@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-DEMO = "runs/wine-demo"
+PUBLIC_STUDIES = ("integration-study", "wine-demo")
 ROOT_FILES = ("README.md", "AGENTS.md", "LICENSE", "THIRD_PARTY.md", ".gitignore", ".gitattributes")
 TREES = {
     ".codex/agents": {".toml"},
@@ -34,7 +34,7 @@ def safe_file(path: Path) -> bool:
 
 
 def project_files():
-    for name in (*ROOT_FILES, f"{DEMO}/REPORT.md"):
+    for name in ROOT_FILES:
         path = ROOT / name
         if not safe_file(path):
             raise ValueError(f"Missing release file: {name}")
@@ -75,20 +75,43 @@ def snapshot_files(run_id: str, scratch: Path):
         source.close()
     ledger = Ledger(destination)
     ledger.export()
+    # Freeze evidence alongside the SQLite snapshot so its checked bytes are the bytes packaged.
+    names = set()
+    expected = {}
+    if safe_file(path.parent / "REPORT.md"):
+        names.add("REPORT.md")
+    for task in ledger.snapshot()["tasks"].values():
+        result = task.get("result") or {}
+        names.update(result.get("artifacts", []))
+        registered = dict(result.get("artifact_sha256", {}))
+        if result.get("raw_artifact"):
+            registered[result["raw_artifact"]] = result["raw_sha256"]
+        registered.update(task["inputs"].get("study_protocol", {}).get("frozen_files", {}))
+        for name, digest in registered.items():
+            if name in expected and expected[name] != digest:
+                raise ValueError(f"Conflicting evidence fingerprints: {name}")
+            expected[name] = digest
+            names.add(name)
+    for name in sorted(names):
+        rel = Path(name)
+        if rel.is_absolute() or ".." in rel.parts:
+            raise ValueError(f"Invalid registered artifact: {name}")
+        member = path.parent / rel
+        if not safe_file(member) or not member.resolve().is_relative_to(path.parent.resolve()):
+            raise ValueError(f"Missing or external registered artifact: {name}")
+        data = member.read_bytes()
+        if name in expected and hashlib.sha256(data).hexdigest() != expected[name]:
+            raise ValueError(f"Registered artifact changed since collection: {name}")
+        target = destination / rel
+        if target.exists():
+            if target.read_bytes() != data:
+                raise ValueError(f"Conflicting archive member: {name}")
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
     for member in sorted(destination.rglob("*")):
         if member.is_file():
             yield f"{folder}/{member.relative_to(destination).as_posix()}", member
-    # Copy raw artifacts cited in the selected ledger, keeping its relative links usable.
-    for task in ledger.snapshot()["tasks"].values():
-        result = task.get("result") or {}
-        for name in result.get("artifacts", []):
-            rel = Path(name)
-            if rel.is_absolute() or ".." in rel.parts:
-                raise ValueError(f"Invalid registered artifact: {name}")
-            member = ROOT / folder / rel
-            if not safe_file(member) or not member.resolve().is_relative_to(path.parent.resolve()):
-                raise ValueError(f"Missing or external registered artifact: {name}")
-            yield f"{folder}/{rel.as_posix()}", member
 
 
 def build(*, include_runs=(), example_files=()) -> Path:
@@ -101,7 +124,7 @@ def build(*, include_runs=(), example_files=()) -> Path:
         archive = scratch / "release.zip"
         manifest = []
         entries = dict(project_files())
-        for run_id in dict.fromkeys(("wine-demo", *include_runs)):
+        for run_id in dict.fromkeys((*PUBLIC_STUDIES, *include_runs)):
             for name, member in snapshot_files(run_id, scratch):
                 if name in entries and entries[name] != member:
                     raise ValueError(f"Conflicting archive member: {name}")

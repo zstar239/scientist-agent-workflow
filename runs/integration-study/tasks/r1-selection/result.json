@@ -1,0 +1,10 @@
+{
+  "artifact_sha256": {},
+  "artifacts": [],
+  "evidence": [
+    "r1-judge-1"
+  ],
+  "selected_model": "stratified_uniform",
+  "selected_review": "r1-judge-1",
+  "summary": "Select stratified_uniform, the sole registered candidate. It passed the main-panel threshold at the same 32 integrand evaluations as iid_uniform, with a pooled MAE gain of 0.048467709725 and positive gain for each of the three prespecified functions. This selects it for the registered sensitivity assessment on this fixed panel."
+}

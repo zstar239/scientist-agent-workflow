@@ -1,0 +1,87 @@
+{
+  "id": "r1-protocol",
+  "stage": "protocol",
+  "model": null,
+  "split": null,
+  "depends": [
+    "novelty"
+  ],
+  "inputs": {
+    "study_protocol": {
+      "bad_delta": -0.005,
+      "baseline": "iid_uniform",
+      "budget": "Main 3 functions x 64 seeds x 32 calls x 2 methods = 12288 calls. Stress 1 function x 64 seeds x 32 calls x 2 methods = 4096 separate calls. Single fixed panel; no tuning, new seeds or holdout planned.",
+      "candidates": [
+        "stratified_uniform"
+      ],
+      "constraints": [
+        "Every row must have exactly 32 actual function evaluations; any violation invalidates the comparison.",
+        "Exactly the prespecified function/seed IDs must appear once per method per group.",
+        "Analytical reference integrals are used only to compute error after each estimate."
+      ],
+      "design": "On [0,1], pair each function and pseudorandom seed across methods. The two methods use the same 32 base uniform draws, independently regenerated per unit. Compare main only. Report MAE by function and the unweighted mean across all 192 main rows of each method. Assess stress separately; it does not enter selection.",
+      "frozen_files": {
+        "artifacts/design.json": "3ebfe70c0c5fe6d5ff05bf5a3bde4d722cca73d556f6908206f55eb378ff6fcf",
+        "artifacts/integration.py": "6a97930b22477adc384f6cb8da36f918aa5cb0f294b7a29def5e5aa6993f993b"
+      },
+      "functions": {
+        "arch": {
+          "exact": "2/3",
+          "formula": "4*x*(1-x)",
+          "seed_start": 1000
+        },
+        "grid_cosine": {
+          "exact": "0",
+          "formula": "cos(2*pi*32*x)",
+          "seed_start": 3000
+        },
+        "square": {
+          "exact": "1/3",
+          "formula": "x**2",
+          "seed_start": 0
+        },
+        "step037": {
+          "exact": "0.63",
+          "formula": "1 if x >= 0.37 else 0",
+          "seed_start": 2000
+        }
+      },
+      "good_delta": 0.005,
+      "groups": {
+        "main": [
+          "square",
+          "arch",
+          "step037"
+        ],
+        "stress": [
+          "grid_cosine"
+        ]
+      },
+      "hypothesis": "One independent uniform draw per equal-width stratum will reduce pooled mean absolute error by at least 0.005 relative to iid uniform sampling on the main panel. For the grid-frequency cosine, the two estimates instead have the same distribution.",
+      "mechanism": "Both methods estimate the integral with a plain arithmetic mean. The only manipulated factor is the location of the draws. Independent jitter spreads the sampling effort across the full interval and can reduce variation between repeated estimates when stratum means differ.",
+      "metrics": {
+        "calls": {
+          "direction": "minimize",
+          "unit": "integrand evaluations per estimate"
+        },
+        "mean_absolute_error": {
+          "direction": "minimize",
+          "unit": "absolute integral error"
+        }
+      },
+      "n": 32,
+      "primary_metric": "mean_absolute_error",
+      "question": "At 32 calls per estimate, does equal-width stratification reduce mean absolute integration error on a prespecified one-dimensional function panel?",
+      "replicates": 64,
+      "scope": "Established randomized one-dimensional quadrature rules on this fixed panel. No claim about optimality over all integration algorithms, a novel estimator, or generalization beyond these functions.",
+      "seed_rule": "For a function with seed_start=s, use the 64 consecutive integer seeds s to s+63, inclusive, and pair methods on each actual seed. Unit ID is function/seed. Each unit uses its own Python random.Random instance.",
+      "stress_interpretation": "Since cos(2*pi*32*(j+U)/32)=cos(2*pi*U), each stratum samples one full cycle. Under independent ideal uniforms each estimate has the same distribution as the iid estimate; a nonzero finite empirical difference is expected. Report the signed paired gain and the two MAEs. Treat it as a diagnostic of scope, with no equivalence or significance claim.",
+      "unit_metric": "Each row stores one absolute error; its arithmetic mean across units is the MAE. Gain = baseline mean minus candidate mean. Good at or above +0.005, Bad at or below -0.005, Engineer otherwise. The margins are practical thresholds on this panel; they are not statistical significance tests."
+    }
+  },
+  "status": "done",
+  "worker": "coordinator",
+  "error": null,
+  "attempt": 1,
+  "role": "hypothesis_generator"
+}

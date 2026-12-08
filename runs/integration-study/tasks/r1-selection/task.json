@@ -1,0 +1,17 @@
+{
+  "id": "r1-selection",
+  "stage": "selection",
+  "model": null,
+  "split": null,
+  "depends": [
+    "r1-judge-1"
+  ],
+  "inputs": {
+    "assignment": "Compare passing candidates and name selected_review."
+  },
+  "status": "done",
+  "worker": "integration-critic",
+  "error": null,
+  "attempt": 1,
+  "role": "selector"
+}

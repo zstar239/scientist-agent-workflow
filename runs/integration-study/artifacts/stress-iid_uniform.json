@@ -1,0 +1,450 @@
+[
+  {
+    "unit": "grid_cosine/3000",
+    "metrics": {
+      "mean_absolute_error": 0.026726219615266566,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3001",
+    "metrics": {
+      "mean_absolute_error": 0.006486480710289599,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3002",
+    "metrics": {
+      "mean_absolute_error": 0.13108589294321712,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3003",
+    "metrics": {
+      "mean_absolute_error": 0.01196181842688639,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3004",
+    "metrics": {
+      "mean_absolute_error": 0.15625950870283353,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3005",
+    "metrics": {
+      "mean_absolute_error": 0.1069147625111883,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3006",
+    "metrics": {
+      "mean_absolute_error": 0.03848826038200414,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3007",
+    "metrics": {
+      "mean_absolute_error": 0.022966313105614033,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3008",
+    "metrics": {
+      "mean_absolute_error": 0.17878004745666684,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3009",
+    "metrics": {
+      "mean_absolute_error": 0.1293223952207961,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3010",
+    "metrics": {
+      "mean_absolute_error": 0.004572451395537176,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3011",
+    "metrics": {
+      "mean_absolute_error": 0.020953333977305685,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3012",
+    "metrics": {
+      "mean_absolute_error": 0.10199390099634388,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3013",
+    "metrics": {
+      "mean_absolute_error": 0.06315967623758736,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3014",
+    "metrics": {
+      "mean_absolute_error": 0.05642666749985853,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3015",
+    "metrics": {
+      "mean_absolute_error": 0.02653915645651065,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3016",
+    "metrics": {
+      "mean_absolute_error": 0.20550237779883995,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3017",
+    "metrics": {
+      "mean_absolute_error": 0.10413818976277182,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3018",
+    "metrics": {
+      "mean_absolute_error": 0.1187036991955526,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3019",
+    "metrics": {
+      "mean_absolute_error": 0.0003590968556650519,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3020",
+    "metrics": {
+      "mean_absolute_error": 0.011936846025998012,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3021",
+    "metrics": {
+      "mean_absolute_error": 0.005804730982715113,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3022",
+    "metrics": {
+      "mean_absolute_error": 0.10778228185400573,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3023",
+    "metrics": {
+      "mean_absolute_error": 0.044243709065855806,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3024",
+    "metrics": {
+      "mean_absolute_error": 0.2002410369025489,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3025",
+    "metrics": {
+      "mean_absolute_error": 0.158268966308688,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3026",
+    "metrics": {
+      "mean_absolute_error": 0.02687481692019793,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3027",
+    "metrics": {
+      "mean_absolute_error": 0.1328692493094486,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3028",
+    "metrics": {
+      "mean_absolute_error": 0.10511374946381769,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3029",
+    "metrics": {
+      "mean_absolute_error": 0.13045271269726114,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3030",
+    "metrics": {
+      "mean_absolute_error": 0.1411697054402876,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3031",
+    "metrics": {
+      "mean_absolute_error": 0.2545576824618664,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3032",
+    "metrics": {
+      "mean_absolute_error": 0.055805104582962874,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3033",
+    "metrics": {
+      "mean_absolute_error": 0.09406227177312204,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3034",
+    "metrics": {
+      "mean_absolute_error": 0.11746083818244464,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3035",
+    "metrics": {
+      "mean_absolute_error": 0.08251166391929302,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3036",
+    "metrics": {
+      "mean_absolute_error": 0.05090847531769713,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3037",
+    "metrics": {
+      "mean_absolute_error": 0.0015961174831615034,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3038",
+    "metrics": {
+      "mean_absolute_error": 0.12827363918749665,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3039",
+    "metrics": {
+      "mean_absolute_error": 0.14366016624511255,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3040",
+    "metrics": {
+      "mean_absolute_error": 0.19147819093379911,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3041",
+    "metrics": {
+      "mean_absolute_error": 0.001500126236336855,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3042",
+    "metrics": {
+      "mean_absolute_error": 0.033632806441889235,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3043",
+    "metrics": {
+      "mean_absolute_error": 0.0001752898578304972,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3044",
+    "metrics": {
+      "mean_absolute_error": 0.06704227792924675,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3045",
+    "metrics": {
+      "mean_absolute_error": 0.032252710772885,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3046",
+    "metrics": {
+      "mean_absolute_error": 0.04614389527247409,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3047",
+    "metrics": {
+      "mean_absolute_error": 0.07921080440870865,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3048",
+    "metrics": {
+      "mean_absolute_error": 0.3388446518768871,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3049",
+    "metrics": {
+      "mean_absolute_error": 0.2570481236284084,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3050",
+    "metrics": {
+      "mean_absolute_error": 0.02246647208402955,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3051",
+    "metrics": {
+      "mean_absolute_error": 0.08195071914041989,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3052",
+    "metrics": {
+      "mean_absolute_error": 0.0478253453209922,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3053",
+    "metrics": {
+      "mean_absolute_error": 0.018933892906722302,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3054",
+    "metrics": {
+      "mean_absolute_error": 0.017166250936735385,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3055",
+    "metrics": {
+      "mean_absolute_error": 0.211516927822917,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3056",
+    "metrics": {
+      "mean_absolute_error": 0.0243402766606794,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3057",
+    "metrics": {
+      "mean_absolute_error": 0.024173670586131908,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3058",
+    "metrics": {
+      "mean_absolute_error": 0.09980171333753893,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3059",
+    "metrics": {
+      "mean_absolute_error": 0.1313442074174622,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3060",
+    "metrics": {
+      "mean_absolute_error": 0.26857402104746225,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3061",
+    "metrics": {
+      "mean_absolute_error": 0.23057891409135867,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3062",
+    "metrics": {
+      "mean_absolute_error": 0.06213068155521699,
+      "calls": 32
+    }
+  },
+  {
+    "unit": "grid_cosine/3063",
+    "metrics": {
+      "mean_absolute_error": 0.041622943100490965,
+      "calls": 32
+    }
+  }
+]

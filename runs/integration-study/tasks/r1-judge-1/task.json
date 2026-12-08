@@ -1,0 +1,16 @@
+{
+  "id": "r1-judge-1",
+  "stage": "critique",
+  "model": null,
+  "split": null,
+  "depends": [
+    "r1-baseline",
+    "r1-candidate-1"
+  ],
+  "inputs": {},
+  "status": "done",
+  "worker": "integration-critic",
+  "error": null,
+  "attempt": 1,
+  "role": "experiment_critic"
+}

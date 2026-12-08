@@ -3,3 +3,6 @@
 *.sqlite binary
 *.sqlite3 binary
 *.zip binary
+# Registered evidence is hashed as raw bytes by the study protocol.
+runs/**/artifacts/** -text
+runs/*/REPORT*.md -text

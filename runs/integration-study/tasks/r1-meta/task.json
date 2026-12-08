@@ -1,0 +1,18 @@
+{
+  "id": "r1-meta",
+  "stage": "meta_review",
+  "model": null,
+  "split": null,
+  "depends": [
+    "r1-revision-1",
+    "r1-peer-2"
+  ],
+  "inputs": {
+    "assignment": "Consider the evidence and peer review; return Accept or Refine."
+  },
+  "status": "done",
+  "worker": "integration-meta",
+  "error": null,
+  "attempt": 1,
+  "role": "meta_reviewer"
+}

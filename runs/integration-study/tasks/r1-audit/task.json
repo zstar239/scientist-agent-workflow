@@ -1,0 +1,17 @@
+{
+  "id": "r1-audit",
+  "stage": "audit",
+  "model": null,
+  "split": null,
+  "depends": [
+    "r1-meta"
+  ],
+  "inputs": {
+    "assignment": "Independently reproduce evidence and check sources and manuscript; return Pass or Fail."
+  },
+  "status": "done",
+  "worker": "integration-integrity-auditor",
+  "error": null,
+  "attempt": 1,
+  "role": "integrity_auditor"
+}

@@ -1,0 +1,15 @@
+{
+  "artifact_sha256": {},
+  "artifacts": [],
+  "evidence": [
+    "r1-peer-1"
+  ],
+  "needs_experiment": false,
+  "responses": [
+    {
+      "comment": "P1",
+      "resolution": "A separate manuscript version will explicitly attribute selection to the project maintainer and say the system received only the question."
+    }
+  ],
+  "summary": "P1 accepted: revise the attribution in the opening. The maintainer chose the single-topic acceptance exercise. No change to the registered question, measured observations, analysis or budget is required."
+}

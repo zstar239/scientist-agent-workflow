@@ -1,73 +1,47 @@
 # 在原生会话中执行和恢复
 
-下列 Python 片段是给主 Agent 和被委派的子 Agent 的项目接口。用户只需在宿主里发出自然语言指令。工作目录为仓库根目录；主 Agent 给每个课题或重复实验分配唯一运行目录。示例中的 RUN 应替换为这次的实际值。
+> 请研究：〈课题〉
 
-## 可执行的 Wine 路径
+打开项目，以自然语言给出主题。Codex 主 Agent 创建运行目录并原生委派子会话，使用本地 Python 标准库调用项目接口。用户无需安装厂商 CLI、配置 API key 或在终端输入命令。下列接口供主 Agent 和被委派的子 Agent 使用。[首次启动](getting-started.md) · [通用研究接口与数据格式](research-api.md)
 
-| 执行者 | 操作 | 交付物 |
+## 开始一个新课题
+
+1. 主 Agent 选择尚未使用的 `runs/<run-id>/`。调用 `workflow.research.start(run, topic, ...)` 登记主题、可选材料和预算，得到初始任务。只有题目时也可以执行此步。
+2. 调用 `workflow.research.advance(run)` 查询下一项可执行工作，将返回的任务 ID 与角色交给宿主创建独立子会话。子 Agent 读取 `roles/contract.md`、`roles/<role>.md` 以及本任务的 `task.json`，以真实工作标识领取任务并保留结果。前期形成文献检索、来源复核、假设与查新记录。
+3. 进入 `needs_protocol` 后，主 Agent 根据文献和可用资源拟定实验。冻结定义、实现、指标和比较规则后调用 `freeze_protocol`，再用 `issue_experiments` 建立一项基线、每个候选各一项工程任务及其独立比较任务。两类方法使用相同观测 ID、资源预算及可比较的输入。
+4. 每项工程工作在独立会话执行。用 `submit_measurement` 关联任务与运行目录中的实测产物。研究数据可以是计算所得观测，也可以是具有来源和版本的真实测量。评审从原始观测复算，按预设的最大化或最小化方向以及附加指标约束给出判定。
+5. 主 Agent 持续查询 `advance`，派出下一项就绪任务。可能进入演化新协议、选优、消融、写作、审稿、答辩、元审、审计或含限制的结题。每轮资源条件与完成原因可在账本复查。研究依赖无法获得的样品或外部仪器时，记录具体阻塞和已完成的工作。[研究流程](workflow.md)
+
+文献综述或理论综合走证据路线。主 Agent 通过 `freeze_evidence_plan(run, question, method)` 冻结选源规则或推导方案。子会话提交来源、论证及可复查的依据，再由独立评审检验结论能否成立，进入成文、审稿和审计。
+
+例如，「固定函数调用预算，怎样降低一维数值积分估计误差？」会产生适用于积分的算例、调用次数、误差指标和对照实验。可打开本项目的对应运行，按依赖从研究范围追踪到后续任务。开发自己的课题时使用新的运行目录。[积分研究记录](../runs/integration-study/)
+
+## 一份结果怎样交接
+
+| 参与者 | 操作 | 证据 |
 |---|---|---|
-| 主 Agent | 调用 prepare(RUN)，并通过宿主委派两个独立的 experiment_engineer | 基线与候选的 task.json，包含冻结协议与评测入口 |
-| 基线子 Agent | run_experiment(RUN, "baseline", 自己的工作标识) | 可独立复核的基线 result.json |
-| 候选子 Agent | run_experiment(RUN, "candidate", 自己的工作标识) | 可独立复核的候选 result.json |
-| 主 Agent | 看到账本中两项 done 才调用 issue_critique(RUN)，随后另开 experiment_critic 会话 | judge/task.json |
-| 独立判读 | 从逐行预测重算，调用 claim、compare、submit、export | judge/decision.json，包含证据和理由 |
-| 主 Agent | 调用 route_decision(RUN)，读取返回的任务 | Good 触发冻结并派 holdout；Engineer 派演化规划；Bad 在此结束 |
-| 留出评测子 Agent | 执行获准的 holdout 任务，使用相同的 run_experiment | 只读一次留出结果供最终汇报 |
-| 主 Agent | 确认留出结果已提交，调用 queue_ablation(RUN) | 下一个 ablation_plan 任务，保持 queued 直到真正委派 |
+| 主 Agent | 给每项研究工作建单，登记角色、预算、输入、依赖和预定的输出。 | `tasks/<id>/task.json`，`state.json` |
+| 工程师 | 领取任务，按冻结的代码或原始测量计算，记录每个观测以及名义预算与实际用量。 | 实测文件及其哈希、输入版本、工程任务结果 |
+| 独立评审 | 核对配对 ID 和指标口径，从原始观测复算；有执行错误或数据不可比时指出具体缺口。 | 判定产物及上游任务 ID |
+| 主 Agent | 读取有效的判定并实际派出下一步；预算耗尽、用户要求停止或证据用尽时保存状态。 | 账本中的后续任务、提交与结束原因 |
 
-示例函数来自 `examples.wine.session`。任务领取者应使用明确的原生工作标识，将结果写入同一账本。两个工程师使用相同冻结代码且不修改源文件，各自产物写入自己的任务目录。研究项目并行修改代码时应采用不同的实验工作目录。
+若宿主只支持通用原生子会话，可以明确让每个子会话读取指定角色说明。若个别子会话能审阅材料但无法写账本，可将形成的原始结论交回主 Agent 代登，保留真实执行者及证据来源。需实际执行计算的任务由具有相应工具和授权的会话完成。只建立任务单时，其状态仍是待处理。
 
-原生判读角色的操作示意：
+## 中断和恢复
 
-```python
-from workflow import Ledger
+- 在相同项目新开对话并指定原运行目录。用 `Ledger(run).snapshot()` 确认已领取、已完成、在排队与执行错误项，复核磁盘产物，再调用 `advance(run)`。SQLite 保存持续状态，导出的 JSON 供人和独立读者查看。
+- 发生运行故障时保存错误和复现线索。确认原执行者已退出后，再登记原因并重试。独立评审只对完整且可比的实验给科学判定。
+- 若协议设有独立留出数据，冻结候选并记录留出批准后再运行。留出评估被中断时先确认数据是否已读取。任何基于留出结果的再优化都要为新版本安排独立评测。
+- 打包前从一致的账本导出任务和证据。使用 `tools.export_project.build()` 生成本地 ZIP，核对成员清单和哈希后再分享。[打包指南](publishing.md)
 
-w = Ledger(RUN)
-task = w.claim("judge", WORKER)
-baseline, candidate = (w.get(key)["result"] for key in task["depends"])
-# 判读者独立读取两份逐样本预测和协议，核对样本、标签和指标。
-# 以下函数可与独立计算交叉检查。
-comparison = w.compare("judge")
-w.submit("judge", WORKER, {
-    "verdict": independent_verdict,
-    "evidence": task["depends"],
-    "reason": reason_with_counts_and_threshold,
-    "delta": comparison["delta"],
-})
-w.export()
-```
+## 可选的 Wine 回归接口
 
-## 添加课题、消融与审稿
+Wine 的冻结数据、模型和任务结构随包提供。只有用户指定复跑样例时才使用 `examples.wine.session` 的入口。[回归协议](../examples/wine/protocol.json) · [样例代码](../examples/wine/session.py) · [历史运行](../runs/wine-demo/)
 
-1. 为新课题提供带版本的数据、候选实现、评测入口和成功条件。用 Ledger.configure 固定数据、评测入口和协议指纹。当前内置判定依据可复算的逐行分类预测；换指标须同步增加结果校验、比较规则及边界测试。
-2. 主 Agent 通过 Ledger.issue 登记任务 ID、阶段、模型、依赖和输入。相同任务 ID 和相同内容可重复提交。换模型或协议时使用新任务 ID，必要时另开一次运行。
-3. 下游角色只领取分配给自己的任务。扩展阶段的提交含 summary 和 evidence。evidence 按顺序列出直接依赖的任务 ID；产物路径、限制及复跑记录可放进附加字段。主 Agent 在分派下游前核验产物内容。需要强类型指标或自动核验的扩展应实现阶段专用的校验。
-4. 消融用 ablation_plan → ablation_run → ablation_review。审稿用 draft → peer_review → rebuttal_plan → supplementary_run → revision → meta_review → audit。判读节点分别使用 Good/Refine、Accept/Refine 及 Pass/Fail。方法修订和新候选使用新的任务 ID。测试集已开放后启动新一轮方法选择，应使用新运行目录和独立评测。
-5. 由主 Agent 读取 verdict 并真正委派下一项。单纯建立任务或登记模拟审稿意见时，该阶段仍需对应的实验和证据才能完成。
-
-例如，消融规划子 Agent 完成计划后，主 Agent 可以这样登记执行任务：
-
-```python
-from workflow import Ledger
-
-w = Ledger(RUN)
-w.issue("ablate-scaling", "ablation_run", depends=["ablation"],
-        inputs={"question": "各特征按训练集方差缩放产生了哪些可检验的影响？",
-                "split": "validation", "budget": "一组配对验证对照"})
-w.export()
-```
-
-## 恢复、错误与打包
-
-- 用 Ledger(RUN).snapshot() 读取任务、事件和已冻结的指纹，下次对话沿用同一运行目录。SQLite 是唯一可写的任务状态来源。
-- 运行异常通过 fail 记录诊断；数值不佳由实验判读给出 Bad。确认旧进程终止后，主 Agent 可用 retry 指明原因，再派新的 worker 标识领取。已运行过的留出任务有单独的保护，需查清失败原因和数据访问情况。
-- export() 从账本生成 state.json、tasks/<id>/task.json 和对应的 result.json 或 decision.json。未领取的任务只有任务单。
-- 主 Agent 完成导出后，可用 tools.export_project.build() 生成本地 ZIP。MANIFEST.sha256 列出了各成员文件的摘要，便于解压后核验。
-
-## 全量开发集与最终留出集
-
-当验证子集通过后，主 Agent 可派 `full_evaluation`，依赖一个 Good 的 `critique`，指定该候选模型、开发基准名称和各指标的方向。执行者在结果中提供 `split: full_development`、模型、基准、划分 SHA-256、每个指标的 baseline/candidate 实测值，以及运行目录中真实存在的原始产物路径。独立的 `full_review` 给出 Good、Engineer 或 Bad。主 Agent 可把多个通过的评审交给 `selection`，其结果的 `selected_review` 指向胜者。一旦启用了全量开发分支，冻结时的 `holdout` 必须引用已完成的选优任务。这与 Wine 小实验直接从验证通过进入报告用留出集的简化路径并存。
-
-留出集开放后，只有诊断性消融允许沿用本次运行。消融规划、执行和判读的 result 须带 `mode: diagnostic`，其中消融执行的 result 另带 `split: validation` 或 `split: full_development`。消融规划只接收开发阶段的证据。若诊断触发新方法，用独立研究版本和新的最终评测来验证。
-
-若宿主对某个角色只提供读写文件工具，子 Agent 可提交结构化产物给主 Agent 代写账本。主 Agent 应登记原生子会话的工作标识、核对返回文件，并保持评审的原始意见。具备本地执行工具的工程师和判读者可直接使用上述领取与提交接口。
+| 顺序 | 接口与动作 |
+|---|---|
+| 建单 | 主 Agent 调用 `prepare(run)`，派两个独立 `experiment_engineer` 分别领取 `baseline` 和 `candidate`。 |
+| 实跑 | 每名工程师用 `run_experiment(run, task_id, worker)` 执行各自任务，提交逐行标签、预测、正确数和分母。 |
+| 判读 | 主 Agent 调用 `issue_critique(run)`，另开评审会话领取 `judge`。评审独立重算并核对 `Ledger.compare` 后提交判定。 |
+| 路由 | 主 Agent 调用 `route_decision(run)`。Good 派一次冻结后的留出，Engineer 派演化规划，Bad 保存负结果。 |
+| 留出及后续 | 获准的工程师执行 `holdout`。取得结果后调用 `queue_ablation(run)`，把诊断性消融列为待办。 |

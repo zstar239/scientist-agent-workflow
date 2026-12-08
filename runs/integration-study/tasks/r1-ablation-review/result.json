@@ -1,0 +1,24 @@
+{
+  "artifact_sha256": {},
+  "artifacts": [],
+  "checks": "Independently matched both SHA256 inputs, checked 64 paired identifiers 3000-3063 and 32 calls per row. Reconstructed each absolute error via an independent trigonometric formula to tolerance 1e-13.",
+  "derivation": "One full period fits in each cell. With independent ideal uniforms, the stratified phases modulo 2*pi equal 2*pi*U_j. For an iid draw V_j, the fractional part of 32*V_j is also uniform. Both estimators are means of 32 independent cosines of uniform phases, and thus share the same distribution. Using paired pseudorandom seeds couples the estimators without requiring per-seed agreement.",
+  "evidence": [
+    "r1-ablation-run"
+  ],
+  "observations": {
+    "baseline_minus_candidate": -0.010858089730283524,
+    "function_evaluations_per_estimate": 32,
+    "iid_mae": 0.09116701448033344,
+    "paired_seeds": 64,
+    "stratified_mae": 0.10202510421061696,
+    "stress_calls_per_method": 2048
+  },
+  "raw_sources": [
+    "artifacts/stress-iid_uniform.json",
+    "artifacts/stress-stratified_uniform.json"
+  ],
+  "scope_limit": "The equal-law claim follows from the derivation. The fixed stress sample has no equivalence test. Its ranking is descriptive, outside the main protocol selection threshold. The main-panel mechanism applies to the specified panel, with no conclusion of strict improvement for every function or frequency.",
+  "summary": "Good: the registered stress comparison demonstrates the scope limitation. On these 64 seeds stratified MAE was higher. The analytical equality in distribution distinguishes this finite ranking from any population preference. Retain main-panel selection and report both stress MAEs.",
+  "verdict": "Good"
+}

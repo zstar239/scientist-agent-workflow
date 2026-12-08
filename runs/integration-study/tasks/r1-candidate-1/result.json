@@ -1,0 +1,1355 @@
+{
+  "artifacts": [
+    "artifacts/strata-observations.json"
+  ],
+  "model": "stratified_uniform",
+  "observations": [
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0007827129018364021
+      },
+      "unit": "arch/1000"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0007467196297559209
+      },
+      "unit": "arch/1001"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.004645465975254615
+      },
+      "unit": "arch/1002"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0009120972720673137
+      },
+      "unit": "arch/1003"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.005644010954597101
+      },
+      "unit": "arch/1004"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0031547070363566743
+      },
+      "unit": "arch/1005"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0063557113238473795
+      },
+      "unit": "arch/1006"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.005838907233156054
+      },
+      "unit": "arch/1007"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.004308780578175964
+      },
+      "unit": "arch/1008"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00016873846293652406
+      },
+      "unit": "arch/1009"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0037478208295783633
+      },
+      "unit": "arch/1010"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.005143734516283915
+      },
+      "unit": "arch/1011"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.011208761034624093
+      },
+      "unit": "arch/1012"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0027709822200768786
+      },
+      "unit": "arch/1013"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0012303386915356596
+      },
+      "unit": "arch/1014"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0005260762073920899
+      },
+      "unit": "arch/1015"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0014938203286964935
+      },
+      "unit": "arch/1016"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.003011654286115828
+      },
+      "unit": "arch/1017"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0049541017666483445
+      },
+      "unit": "arch/1018"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0017448290968296032
+      },
+      "unit": "arch/1019"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.004361090852765037
+      },
+      "unit": "arch/1020"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0035562579316332776
+      },
+      "unit": "arch/1021"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0019120234832160632
+      },
+      "unit": "arch/1022"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0005865176249149062
+      },
+      "unit": "arch/1023"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.006270232811735221
+      },
+      "unit": "arch/1024"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.003963421856705951
+      },
+      "unit": "arch/1025"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0019138544429840865
+      },
+      "unit": "arch/1026"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0035170918452407385
+      },
+      "unit": "arch/1027"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.004492995870823413
+      },
+      "unit": "arch/1028"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.004836038741468207
+      },
+      "unit": "arch/1029"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.006775188409013033
+      },
+      "unit": "arch/1030"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0037033465723711467
+      },
+      "unit": "arch/1031"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0030522771079064537
+      },
+      "unit": "arch/1032"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0008442851051777556
+      },
+      "unit": "arch/1033"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0038924692354980195
+      },
+      "unit": "arch/1034"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.006759799170952707
+      },
+      "unit": "arch/1035"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00089342430450845
+      },
+      "unit": "arch/1036"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.008588427533321008
+      },
+      "unit": "arch/1037"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.001146242609820547
+      },
+      "unit": "arch/1038"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0008096755476305617
+      },
+      "unit": "arch/1039"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.003179369450890146
+      },
+      "unit": "arch/1040"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0025566314239289234
+      },
+      "unit": "arch/1041"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.003450752006409652
+      },
+      "unit": "arch/1042"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00013365313307867055
+      },
+      "unit": "arch/1043"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.006970066153566545
+      },
+      "unit": "arch/1044"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.010597991843507404
+      },
+      "unit": "arch/1045"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00015323076649542688
+      },
+      "unit": "arch/1046"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.004222686500229278
+      },
+      "unit": "arch/1047"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0034319276666251453
+      },
+      "unit": "arch/1048"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0004513193763360235
+      },
+      "unit": "arch/1049"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0044042494100139384
+      },
+      "unit": "arch/1050"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0033191197090177704
+      },
+      "unit": "arch/1051"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00237256021394594
+      },
+      "unit": "arch/1052"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0013316399437355297
+      },
+      "unit": "arch/1053"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0002700859398383493
+      },
+      "unit": "arch/1054"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.003514199447951949
+      },
+      "unit": "arch/1055"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.005072824289181765
+      },
+      "unit": "arch/1056"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00902037503235531
+      },
+      "unit": "arch/1057"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0018396133948673787
+      },
+      "unit": "arch/1058"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0008936697309439579
+      },
+      "unit": "arch/1059"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0017664299348626455
+      },
+      "unit": "arch/1060"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.004598075210503261
+      },
+      "unit": "arch/1061"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0003107229171092074
+      },
+      "unit": "arch/1062"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.004224564755308635
+      },
+      "unit": "arch/1063"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00443719927676689
+      },
+      "unit": "square/0"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.003086143585573853
+      },
+      "unit": "square/1"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00045431879840879263
+      },
+      "unit": "square/10"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.001738326178882199
+      },
+      "unit": "square/11"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0008861221149725762
+      },
+      "unit": "square/12"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.002225836930702496
+      },
+      "unit": "square/13"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0007067596547839505
+      },
+      "unit": "square/14"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0008164767504804105
+      },
+      "unit": "square/15"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 1.3425694955215839e-06
+      },
+      "unit": "square/16"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0019338067385776259
+      },
+      "unit": "square/17"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0008145756695536188
+      },
+      "unit": "square/18"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00042899717123978665
+      },
+      "unit": "square/19"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0026059287459975766
+      },
+      "unit": "square/2"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0014050401944854518
+      },
+      "unit": "square/20"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0008323091573463337
+      },
+      "unit": "square/21"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.004160924397364429
+      },
+      "unit": "square/22"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0007329820154812206
+      },
+      "unit": "square/23"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00225275584867779
+      },
+      "unit": "square/24"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.001999200057367756
+      },
+      "unit": "square/25"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0006243208416081836
+      },
+      "unit": "square/26"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0009860660747460503
+      },
+      "unit": "square/27"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0018346398876998848
+      },
+      "unit": "square/28"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00014847759122388338
+      },
+      "unit": "square/29"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.002653217653024953
+      },
+      "unit": "square/3"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0019928210020828674
+      },
+      "unit": "square/30"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0008231877772894025
+      },
+      "unit": "square/31"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0041021152033206
+      },
+      "unit": "square/32"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0005903327763937538
+      },
+      "unit": "square/33"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00012173867851800191
+      },
+      "unit": "square/34"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.004108133254605684
+      },
+      "unit": "square/35"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.002040004757333125
+      },
+      "unit": "square/36"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00036638531027533006
+      },
+      "unit": "square/37"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.000847844630191219
+      },
+      "unit": "square/38"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0016465429403406673
+      },
+      "unit": "square/39"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00019333594156456524
+      },
+      "unit": "square/4"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00043082997735227613
+      },
+      "unit": "square/40"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0005557625676234634
+      },
+      "unit": "square/41"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0005530367341492481
+      },
+      "unit": "square/42"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00014471252779973964
+      },
+      "unit": "square/43"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0022431089072710853
+      },
+      "unit": "square/44"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.000499649139318048
+      },
+      "unit": "square/45"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.001149397614427894
+      },
+      "unit": "square/46"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.000237126409846522
+      },
+      "unit": "square/47"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0017161283814672856
+      },
+      "unit": "square/48"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00010276522428254165
+      },
+      "unit": "square/49"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0003899501217632939
+      },
+      "unit": "square/5"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0022488923265932548
+      },
+      "unit": "square/50"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.002867146933160536
+      },
+      "unit": "square/51"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0009281592375609549
+      },
+      "unit": "square/52"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.001877833881407609
+      },
+      "unit": "square/53"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0008152304083468564
+      },
+      "unit": "square/54"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0004483507178081325
+      },
+      "unit": "square/55"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0019173623163807885
+      },
+      "unit": "square/56"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0008674451170568309
+      },
+      "unit": "square/57"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0005182838066714046
+      },
+      "unit": "square/58"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.002506960935793945
+      },
+      "unit": "square/59"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 8.165092811485142e-06
+      },
+      "unit": "square/6"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0016542169935274686
+      },
+      "unit": "square/60"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00020156307586033373
+      },
+      "unit": "square/61"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0008621433337834827
+      },
+      "unit": "square/62"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.00044848761604815435
+      },
+      "unit": "square/63"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.002070265835914853
+      },
+      "unit": "square/7"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0013624529697776055
+      },
+      "unit": "square/8"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0020890275016746673
+      },
+      "unit": "square/9"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2000"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2001"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2002"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2003"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2004"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.026249999999999996
+      },
+      "unit": "step037/2005"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2006"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2007"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2008"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2009"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2010"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2011"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.026249999999999996
+      },
+      "unit": "step037/2012"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.026249999999999996
+      },
+      "unit": "step037/2013"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2014"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2015"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2016"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.026249999999999996
+      },
+      "unit": "step037/2017"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2018"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2019"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2020"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2021"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2022"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2023"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2024"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.026249999999999996
+      },
+      "unit": "step037/2025"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2026"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2027"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2028"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.026249999999999996
+      },
+      "unit": "step037/2029"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2030"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2031"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2032"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2033"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2034"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2035"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2036"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2037"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2038"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2039"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2040"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2041"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2042"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2043"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2044"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.026249999999999996
+      },
+      "unit": "step037/2045"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2046"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2047"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2048"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2049"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2050"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2051"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.026249999999999996
+      },
+      "unit": "step037/2052"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2053"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2054"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2055"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2056"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2057"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2058"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2059"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2060"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2061"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2062"
+    },
+    {
+      "metrics": {
+        "calls": 32,
+        "mean_absolute_error": 0.0050000000000000044
+      },
+      "unit": "step037/2063"
+    }
+  ],
+  "raw_artifact": "artifacts/strata-observations.json",
+  "raw_sha256": "69edba1485cd6d4641b36425b759ea3947c3a9d9988f1c2bfcf322f0740d4acf",
+  "split": "validation"
+}

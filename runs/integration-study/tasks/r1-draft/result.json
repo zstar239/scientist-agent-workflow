@@ -1,0 +1,12 @@
+{
+  "artifact_sha256": {
+    "REPORT.md": "1f400100832ee1249c46527284b78f54f8970d6fbbb3c7b41a1896fdbfb09e30"
+  },
+  "artifacts": [
+    "REPORT.md"
+  ],
+  "evidence": [
+    "r1-ablation-review"
+  ],
+  "summary": "Chinese report for the registered 32-call integral comparison. The report gives the frozen protocol, function-wise errors, run cost, finite stress observations, analytical equal-law result, limits and reproduction snippet."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "r1-ablation-review",
+  "stage": "ablation_review",
+  "model": null,
+  "split": null,
+  "depends": [
+    "r1-ablation-run"
+  ],
+  "inputs": {
+    "assignment": "Judge what the evidence establishes; return Good or Refine."
+  },
+  "status": "done",
+  "worker": "mechanism-critic",
+  "error": null,
+  "attempt": 1,
+  "role": "ablation_critic"
+}

@@ -1,0 +1,38 @@
+{
+  "bad_delta": -0.005,
+  "baseline_mae": 0.05260657980629264,
+  "calls_per_estimate": 32,
+  "calls_per_method": 6144,
+  "candidate_mae": 0.004138870080916724,
+  "delta": 0.04846770972537591,
+  "evidence": [
+    "r1-baseline",
+    "r1-candidate-1"
+  ],
+  "good_delta": 0.005,
+  "metric_unit": "absolute integral error",
+  "paired_units": 192,
+  "per_function": {
+    "arch": {
+      "baseline_mae": 0.040519256148535875,
+      "candidate_mae": 0.0034117248383461665,
+      "delta": 0.037107531310189706,
+      "paired_units": 64
+    },
+    "square": {
+      "baseline_mae": 0.041265327020342045,
+      "candidate_mae": 0.0013486354044040033,
+      "delta": 0.03991669161593804,
+      "paired_units": 64
+    },
+    "step037": {
+      "baseline_mae": 0.07603515625,
+      "candidate_mae": 0.007656250000000003,
+      "delta": 0.06837890625,
+      "paired_units": 64
+    }
+  },
+  "primary_metric": "mean_absolute_error",
+  "reason": "Both methods matched the 192 prespecified main function/seed pairs and used exactly 32 integrand evaluations per estimate. Baseline MAE minus candidate MAE was 0.048467709725 absolute integral error, exceeding the frozen Good threshold of +0.005. All three function-wise means favored stratification; the grid-cosine stress case is outside this comparison.",
+  "verdict": "Good"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "verify",
+  "stage": "verify_limitations",
+  "model": null,
+  "split": null,
+  "depends": [
+    "scope"
+  ],
+  "inputs": {
+    "assignment": "Check the sources, proposed scope, feasible evidence and resource gaps."
+  },
+  "status": "done",
+  "worker": "scope-check",
+  "error": null,
+  "attempt": 1,
+  "role": "limitation_verifier"
+}

@@ -1,0 +1,19 @@
+{
+  "artifact_sha256": {},
+  "artifacts": [],
+  "budget_suggestion": "For example, N=32, 32-64 separate seeds per function and 3-4 bounded analytic functions. Include x^2, a step away from a grid boundary, and the oscillatory stress case. Freeze a unique set of seeds for each split.",
+  "counterexample": "At budget N, cos(2*pi*N*x) completes one cycle in every stratum. Uniform jitter within each stratum has the same marginal cosine distribution as a fully uniform draw, so equal-width stratification offers no expected variance reduction in this example. Exact integral is zero.",
+  "evaluation": "Freeze callable integrands, exact integrals, call counter, seeds and equal counts before running. Pair each function/seed across methods, compare mean absolute error on bounded similar-scale functions, and report individual functions as well as the aggregate.",
+  "evidence": [],
+  "limitations": "Unbiasedness/variance claims and a finite sample of absolute errors are distinct; the experiment only supports its stated domain and metric. Evidence for novelty would require a substantially broader search.",
+  "local_question": "How does paired absolute integration error change under equal-width stratification across smooth, discontinuous and highly oscillatory integrands? Which cases lose the gain?",
+  "scope": "Equal-weight unbiased randomized estimates, fixed per-estimate function-call count. Deterministic quadrature is an optional comparator if a broader claim is desired.",
+  "sources": [
+    {
+      "supports": "Classical geometric stratification and the plain Monte Carlo comparison.",
+      "title": "Seymour Haber (1966), A Modified Monte-Carlo Quadrature, Mathematics of Computation 20, 361-368, sections 1-3.",
+      "url": "https://doi.org/10.2307/2003589"
+    }
+  ],
+  "summary": "Restrict the question to one-dimensional black-box integrals on [0,1] with an analytic reference value, a common call budget per estimate, and independently repeated seeds. Compare plain uniform Monte Carlo to one random point per equal-width interval. This tests an established method under a small controlled benchmark."
+}

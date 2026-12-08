@@ -1,0 +1,17 @@
+{
+  "id": "r1-peer-2",
+  "stage": "peer_review",
+  "model": null,
+  "split": null,
+  "depends": [
+    "r1-revision-1"
+  ],
+  "inputs": {
+    "assignment": "Independently review methods and evidence; return verdict Accept or Revise."
+  },
+  "status": "done",
+  "worker": "integration-peer",
+  "error": null,
+  "attempt": 1,
+  "role": "peer_reviewer"
+}

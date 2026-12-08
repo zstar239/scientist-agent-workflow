@@ -1,0 +1,25 @@
+{
+  "artifact_sha256": {},
+  "artifacts": [],
+  "constraints": [
+    "Count actual integrand calls equally for every method and repeat; record the realized count.",
+    "Use fixed paired function/seed units with independent replicates and individual jitter rather than a shared offset for the stratified estimator.",
+    "Freeze functions, integrals, scales, seeds and thresholds. Include a non-grid-aligned discontinuity and report per-function results so favorable functions cannot hide a stress failure.",
+    "A finite average absolute-error gap tests this chosen panel. Haber's theorem concerns variance and finite-sample losses can fluctuate; this comparative demonstration does not claim a newly discovered quadrature rule."
+  ],
+  "counterexample": "For x=(j+U)/N, cos(2*pi*N*x)=cos(2*pi*U). For an iid uniform V, the fractional part of N*V is also uniform. Independently sampled function values under either design thus have the same joint distribution and their sample means share the same distribution, although paired seed outputs may differ. Exact integral zero.",
+  "evidence": [
+    "scope"
+  ],
+  "sources": [
+    {
+      "title": "Seymour Haber (1966), A Modified Monte-Carlo Quadrature, Mathematics of Computation 20(95), 361-368, sections 2-3.",
+      "url": "https://doi.org/10.2307/2003589"
+    },
+    {
+      "title": "Original paper scan, sections 2-3",
+      "url": "https://electronicsandbooks.com/edt/manual/Magazine/M/Mathematics%20of%20Computation/1960-2002/pdf/1966_v020_n095/2003589.pdf"
+    }
+  ],
+  "summary": "Verified Haber's equal-cell one-independent-uniform-point construction and equal-evaluation-count variance comparison in sections 2-3; paired experiments on [0,1] with closed-form integrals are feasible without external data."
+}

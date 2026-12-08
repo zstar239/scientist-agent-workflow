@@ -1,40 +1,38 @@
 # 打包与公开发布
 
-仓库源代码供他人浏览、修改和贡献；发布 ZIP 供使用者完整解压后直接打开项目。两种交付都应保留角色配置、离线数据、许可证和随包的示例证据。
+这个项目供使用者解压后在 Codex 原生会话中以自己的题目开始研究。完整源码和开放角色配置便于二次开发。默认发布 ZIP 收录通用框架、中文教程、附带的数值积分研究及 Wine 回归样例。其他个人研究按需要选入。
 
 ## 1. 生成本地发布包
 
-在项目聊天里发送：
+在项目会话中发送：
 
 ```text
-请准备这个项目的开源发布包。调用项目自带的导出器，使用默认范围，只包含项目和 runs/wine-demo。运行回归测试，在新的临时目录解压并核对文件清单，给我本地 ZIP、SHA-256 和测试结果，由我发布。
+请生成本项目的本地开源发布 ZIP，采用默认范围。请实际运行回归检查，在新的临时目录解压并核验清单、两个公开运行的证据和角色配置，给我 ZIP 路径与整个文件的 SHA-256。
 ```
 
-导出入口为 Python 的 `tools.export_project.build()`。输出路径是 `dist/scientist-agent-workflow.zip`。归档会从同一份 SQLite 快照重建示例的 JSON。根目录的 `MANIFEST.sha256` 记录包内其他成员的文件哈希。如果要向使用者提供**整个 ZIP** 的 SHA-256，应针对最后上传的那个 ZIP 计算；重新打包后以新文件的值为准。
+主 Agent 通过项目解释器调用 `tools.export_project.build()`。归档路径为 `dist/scientist-agent-workflow.zip`。包内的 `MANIFEST.sha256` 列出其他成员文件的哈希。供下载者校验的整个 ZIP 的 SHA-256 另外计算，重新打包后应使用新值。[导出器](../tools/export_project.py)
 
-发布新课题时，可指定 `include_runs` 和 `example_files`。例如 `build(include_runs=["my-study"], example_files=["examples/my-study/experiment.py", "examples/my-study/protocol.json"])` 会额外收录所选运行及已登记的产物。运行快照中包含输入与任务证据，分类结果可以包含逐样本标签和预测。公开前核对所选数据和附件的授权范围。默认包使用已署名的 UCI Wine 公开数据。[导出器](../tools/export_project.py) · [第三方来源](../THIRD_PARTY.md)
+若要附上自己指定的课题，请提供运行 ID 与授权分享的实验源码、原始观测及数据范围。导出器可以通过 `include_runs` 指定额外运行，通过 `example_files` 指定额外实验文件。记录中可能含逐行数据、论文原稿或服务返回的信息，分享前逐项核对使用与再分发权限。[第三方来源及许可](../THIRD_PARTY.md)
 
-## 2. 确认别人下载后能使用
+## 2. 在干净目录确认下载者可以使用
 
-| 发布前查看 | 合格条件 |
+| 核对项 | 应能看到或执行什么 |
 |---|---|
-| 项目入口 | 打开解压目录即能看到 README.md、AGENTS.md、docs/getting-started.md 和 docs/prompts.md |
-| 原生角色 | .codex/agents/ 与 .agents/agents/ 各有 15 份配置，roles/ 中能找到对应说明 |
-| 数据和许可 | LICENSE、THIRD_PARTY.md、examples/wine/PROVENANCE.md 和原始 wine.data 齐全 |
-| 实验与源码 | 账本可以恢复，随包的两份验证预测可离线复现，回归测试通过 |
-| 完整性 | 解压文件与 MANIFEST.sha256 逐项匹配，逐样本结果与报告一致 |
+| 项目入口 | 根目录有 README、AGENTS.md 和工作流程序。新用户打开后发送「请研究：〈自己的课题〉」，主 Agent 能为新运行立项。 |
+| 原生角色 | `.codex/agents/` 与 `.agents/agents/` 各有 15 个角色，引用的共享正文和派单约定都存在。 |
+| 计算研究证据 | 随包包含积分研究的设计、代码、原始数值、任务和结果，评审与报告能追溯到对应观测。检查归档中的实际完成状态。[积分研究目录](../runs/integration-study/) |
+| 回归与授权 | 独立复算 Wine 样例的验证预测，检查数据文件、出处、数据许可及软件许可。[回归样例](../runs/wine-demo/) · [数据署名](../examples/wine/PROVENANCE.md) |
+| 完整性 | 在新目录解压，核对全部成员哈希，读回账本并抽查原始观测与数字；用最终 ZIP 计算发布哈希。 |
 
 ## 3. 用 GitHub 图形界面公开
 
-如果已有 Git 仓库，可直接从 GitHub Desktop 添加该仓库、检查变更并提交。准备首次公开时，也可以从经核验的 ZIP 单独建立一个干净仓库：
-
-1. 在 GitHub Desktop 选择 **File → New repository**。名称可用 `scientist-agent-workflow`，选择保存位置。项目自带 README、许可和忽略规则。
-2. 把归档完整解压到新仓库根目录，使 README 与 Git 管理目录处于同一级。确认带点的 .codex、.agents、.gitignore 和 .gitattributes 已进入仓库。MANIFEST.sha256 对应该发布包，之后更新发布包时同步更新。
-3. 在 **Changes** 查看待提交的源文件和示例，填写提交说明并提交到当前分支。选择 **Publish repository**，核对目标账号、仓库名和可见性，准备公开时选择公开。 [GitHub Desktop 官方发布教程](https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop)
-4. 在 GitHub 仓库的 **Releases** 创建一个发布版本，选取对应提交的标签，上传已验证的 ZIP，并在说明中附上 ZIP 的 SHA-256。发布后从页面下载附件，确认 README 和教程能打开。 [GitHub Releases 官方说明](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+1. 在 GitHub Desktop 加入已有仓库，或选择 **File → New repository** 创建干净的本地仓库。
+2. 将核验后的发布内容放入仓库，确保 `.codex`、`.agents`、忽略规则、许可及数据署名完整。在 **Changes** 查看文件，并提交到当前分支。
+3. 准备对外发布时，选择 **Publish repository**，核对账号、名称和可见性。[GitHub Desktop 官方教程](https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop)
+4. 在仓库的 **Releases** 创建发布版本，选对应提交和标签，上传验证过的 ZIP，在说明中提供整个 ZIP 的 SHA-256。若只是请主 Agent 准备交付，则止于本地包。[GitHub Releases 官方说明](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
 
 ## 4. 可复制的仓库简介
 
-> 基于 Codex 原生子 Agent 的可复现科研工作流。主 Agent 派单，独立子 Agent 运行基线、评审候选并记录决策。附 UCI Wine 离线实验、15 种角色定义、中文教程和 Antigravity 角色配置。
+> 用一句话指定课题，由 Codex 原生主 Agent 调度 15 种科研角色，执行文献检索、假设、预注册实验、独立比较、消融、审稿与证据审计。提供可复查的计算研究、中文教程和 Antigravity 角色配置。
 
-平台支持情况可写为「Codex 已实跑，Antigravity 已做配置静态验证」。MIT 适用于项目原创代码、配置和说明；随包 Wine 数据按 CC BY 4.0 署名分发。[软件许可](../LICENSE) · [数据署名与来源](../examples/wine/PROVENANCE.md)
+支持情况写为「Codex 已实际委派原生子会话，Antigravity 已做配置静态核查」。原创代码、配置和说明采用 MIT。公开数据及材料沿用各自的署名和许可。[软件许可](../LICENSE) · [第三方来源](../THIRD_PARTY.md)

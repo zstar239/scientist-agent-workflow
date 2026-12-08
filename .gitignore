@@ -3,6 +3,7 @@ __pycache__/
 dist/
 runs/*
 !runs/wine-demo/
+!runs/integration-study/
 *.sqlite-wal
 *.sqlite-shm
 *.db-wal

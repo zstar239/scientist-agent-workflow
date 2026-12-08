@@ -1,0 +1,15 @@
+{
+  "addressed": [
+    "P1"
+  ],
+  "artifact_sha256": {
+    "REPORT-final.md": "d47189158b7b07e75eae358ac6c36a6b5afe6f7c437df70b705168a013d864fe"
+  },
+  "artifacts": [
+    "REPORT-final.md"
+  ],
+  "evidence": [
+    "r1-rebuttal-1"
+  ],
+  "summary": "Resolved P1 by identifying the project maintainer as the topic selector and the question as the sole research input. All other prose, evidence links, numbers and the reproduction snippet are preserved."
+}

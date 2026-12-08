@@ -1,0 +1,41 @@
+{
+  "artifact_sha256": {
+    "REPORT-final.md": "d47189158b7b07e75eae358ac6c36a6b5afe6f7c437df70b705168a013d864fe",
+    "artifacts/baseline-observations.json": "a8e125195f64f1efad837861a30a37c3f839cbb784a8a90db97b5d5c86eca023",
+    "artifacts/design.json": "3ebfe70c0c5fe6d5ff05bf5a3bde4d722cca73d556f6908206f55eb378ff6fcf",
+    "artifacts/integration.py": "6a97930b22477adc384f6cb8da36f918aa5cb0f294b7a29def5e5aa6993f993b",
+    "artifacts/strata-observations.json": "69edba1485cd6d4641b36425b759ea3947c3a9d9988f1c2bfcf322f0740d4acf",
+    "artifacts/stress-iid_uniform.json": "30fac83182e8e5d7744ef54ea1b08ab707c23eee453921e918dccbef45786c42",
+    "artifacts/stress-stratified_uniform.json": "ec712c3b8a0e74312a652b9e48b5b316e77cf32724a279623b1489383f69dec1"
+  },
+  "artifacts": [
+    "REPORT-final.md",
+    "artifacts/baseline-observations.json",
+    "artifacts/design.json",
+    "artifacts/integration.py",
+    "artifacts/strata-observations.json",
+    "artifacts/stress-iid_uniform.json",
+    "artifacts/stress-stratified_uniform.json"
+  ],
+  "checks": {
+    "citation": "Checked original Haber (1966), Mathematics of Computation 20(95), 361-368. Sections 2 and 3 on pp. 361-363 give independent uniform points in the cells and compare estimator variances with equal evaluations. The report correctly treats the MAE threshold as design-specific.",
+    "code_and_measurement": "Reran the frozen implementation in memory under Python 3.14.7. Each function and seed matched its archived row, including both metrics. Independently recreated the nodes, four integrands and reference integrals from the design and matched every absolute error exactly. Runtime profiling counted calls to the actual integrand in each unit: 32 in each of 512. Main 6144 and stress 2048 evaluations per method.",
+    "report": "Checked all five table rows against the raw data at displayed precision and resolved all 14 local Markdown link occurrences. For the step there is only one cell with function variation. For the cosine, uniform phase modulo one and independence across cells establish equality of the two estimator distributions under ideal uniforms; paired pseudorandom realizations can differ.",
+    "scoring": "Means from 192 main pairs were 0.05260657980629264 (iid) and 0.004138870080916724 (stratified), exceeding the +0.005 Good margin by their improvement of 0.04846770972537591. Separate stress means from 64 pairs were 0.09116701448033344 and 0.10202510421061696. The average within-pair stress gain was -0.010858089730283524. Subtracting the two separately rounded floating-point means changes only the last digits.",
+    "specification": "The event ledger records protocol submission before either main engineering task was issued. All design fields match the frozen task specification. All prescribed function/seed IDs occur exactly once per method (192 main, 64 stress). Registered SHA-256 hashes match both frozen files, all four raw files and the revised report. The original intake specifies the broad topic and no supplied materials."
+  },
+  "evidence": [
+    "r1-meta"
+  ],
+  "limits": [
+    "One budget, three selected main functions, and one frequency-locked diagnostic with 64 prespecified pseudorandom seeds per function. No held-out functions, statistical significance or equivalence test, or execution-time comparison."
+  ],
+  "open_issues": [],
+  "sources": [
+    "https://www.jstor.org/stable/i334518",
+    "https://electronicsandbooks.com/edt/manual/Magazine/M/Mathematics%20of%20Computation/1960-2002/pdf/1966_v020_n095/2003589.pdf#page=2",
+    "https://electronicsandbooks.com/edt/manual/Magazine/M/Mathematics%20of%20Computation/1960-2002/pdf/1966_v020_n095/2003589.pdf#page=3"
+  ],
+  "summary": "Pass. All 512 observations, instrumented call counts, frozen rules, primary and stress scores, and final report figures were independently verified. The citation supports the equal-budget variance comparison. The conclusions fit this fixed-panel replication.",
+  "verdict": "Pass"
+}

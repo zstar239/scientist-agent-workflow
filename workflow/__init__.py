@@ -9,6 +9,9 @@ import os
 import re
 import sqlite3
 import tempfile
+import time
+
+from . import measurements
 
 
 # Every listed group requires at least one completed input from that group.
@@ -18,7 +21,7 @@ EXTENSIONS = {
     "ablation_run": ({"ablation_plan"},),
     "ablation_review": ({"ablation_run"},),
     "refinement": ({"ablation_review", "meta_review"},),
-    "draft": ({"ablation_review"},),
+    "draft": ({"ablation_review", "evidence_review"},),
     "peer_review": ({"draft", "revision"},),
     "rebuttal_plan": ({"peer_review"},),
     "supplementary_run": ({"rebuttal_plan"},),
@@ -31,12 +34,23 @@ EXTENSIONS = {
     "novelty": ({"hypothesis"},),
     "evolution": ({"critique", "full_review"},),
     "selection": ({"critique", "full_review"},),
+    "protocol": ({"novelty", "evolution"},),
+    "evidence_protocol": ({"novelty"},),
+    "source_analysis": ({"evidence_protocol"},),
+    "evidence_review": ({"source_analysis"},),
+    "unblock": (),
+    "negative_report": ({"critique", "full_review", "peer_review", "meta_review", "audit",
+                          "protocol", "novelty", "evolution", "ablation_review", "baseline",
+                          "candidate", "full_evaluation", "holdout", "evidence_review"},),
     "full_evaluation": ({"critique"},),
     "full_review": ({"full_evaluation"},),
 }
 ROLES = {
     "baseline": "experiment_engineer", "candidate": "experiment_engineer",
     "holdout": "experiment_engineer", "critique": "experiment_critic",
+    "protocol": "hypothesis_generator", "negative_report": "writer",
+    "evidence_protocol": "hypothesis_generator", "source_analysis": "limitation_extractor",
+    "evidence_review": "experiment_critic", "unblock": "limitation_verifier",
     "full_evaluation": "experiment_engineer", "full_review": "experiment_critic",
     "limitations": "limitation_extractor", "verify_limitations": "limitation_verifier",
     "hypothesis": "hypothesis_generator", "novelty": "novelty_checker",
@@ -49,7 +63,7 @@ ROLES = {
 }
 EXPERIMENTS = {"baseline", "candidate", "holdout"}
 TUNING = {"baseline", "candidate", "critique", "full_evaluation", "full_review",
-          "selection", "evolution", "refinement"}
+          "selection", "evolution", "refinement", "protocol"}
 HASHES = ("data_sha256", "code_sha256", "protocol_sha256", "split_sha256")
 FIELDS = ("depends", "inputs", "result", "error")
 
@@ -77,18 +91,30 @@ def margins(inputs):
 
 def atomic_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile("w", dir=path.parent, encoding="utf-8",
-                                     newline="\n", delete=False) as temp:
+    content = (json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")
+    try:
+        if path.read_bytes() == content:
+            return
+    except FileNotFoundError:
+        pass
+    with tempfile.NamedTemporaryFile("wb", dir=path.parent, delete=False) as temp:
         temp_path = Path(temp.name)
         try:
-            json.dump(value, temp, ensure_ascii=False, indent=2, allow_nan=False)
-            temp.write("\n")
+            temp.write(content)
         except BaseException:
             temp.close()
             temp_path.unlink(missing_ok=True)
             raise
     try:
-        os.replace(temp_path, path)
+        # Windows scanners and readers may briefly hold a completed file open.
+        for attempt in range(5):
+            try:
+                os.replace(temp_path, path)
+                break
+            except PermissionError as error:
+                if getattr(error, "winerror", None) not in {5, 32, 33} or attempt == 4:
+                    raise
+                time.sleep(0.025 * (2 ** attempt))
     finally:
         temp_path.unlink(missing_ok=True)
 
@@ -181,10 +207,36 @@ class Ledger:
                 return self._task(db, key)
             parents = [self._task(db, dep) for dep in depends]
             stages = [parent["stage"] for parent in parents]
+            if stage == "unblock":
+                require(len(parents) == 1 and parents[0]["status"] == "done"
+                        and parents[0]["result"].get("blocking_reason"),
+                        "unblock requires a completed task with a recorded blocker")
+                require(inputs.get("blocked_attempt", parents[0]["attempt"]) == parents[0]["attempt"],
+                        "task attempt changed")
+                other = db.execute("SELECT 1 FROM tasks WHERE stage='unblock' AND depends=? "
+                                   "AND status IN ('queued','running')", (packed(list(depends)),)).fetchone()
+                require(not other, "this task already has a pending resolution")
+            if stage == "protocol":
+                measurements.validate_protocol(self.directory, inputs.get("study_protocol"))
+                for prior in db.execute("SELECT id FROM tasks WHERE stage IN ('baseline','candidate')"):
+                    require(self._study(db, self._task(db, prior["id"])) is not None,
+                            "start a separate run for a preregistered study")
+            if stage in {"baseline", "candidate"} and self._has_protocol(db):
+                require(stages == ["protocol"] and parents[0]["status"] == "done"
+                        and not parents[0]["result"].get("blocking_reason"),
+                        "study experiments depend directly on one completed protocol")
+                spec_data = parents[0]["inputs"]["study_protocol"]
+                allowed = [spec_data["baseline"]] if stage == "baseline" else spec_data["candidates"]
+                require(model in allowed, "model not registered for this task")
             if stage == "critique":
-                margins(inputs)
                 require(sorted(stages) == ["baseline", "candidate"],
                         "critique needs exactly one baseline and one candidate")
+                study = self._same_study(db, *parents)
+                if study is None:
+                    margins(inputs)
+                else:
+                    require(not {"good_delta", "bad_delta"}.intersection(inputs),
+                            "study decision thresholds are set by the registered protocol")
             if stage == "full_evaluation":
                 require(stages == ["critique"] and isinstance(model, str) and model.strip(),
                         "full development evaluation needs one subset decision and candidate model")
@@ -203,7 +255,8 @@ class Ledger:
                 require(not db.execute("SELECT 1 FROM tasks WHERE stage='holdout'").fetchone(),
                         "candidate is frozen: no further tuning or holdout tasks in this run")
             if stage == "holdout":
-                require(len(parents) == 1 and parents[0]["status"] == "done",
+                require(len(parents) == 1 and parents[0]["status"] == "done"
+                        and not parents[0]["result"].get("blocking_reason"),
                         "holdout needs one completed decision")
                 decision = self._freeze_decision(db, parents[0])
                 comp = self._comparison(db, decision)
@@ -219,6 +272,25 @@ class Ledger:
                         VALUES(?,?,?,?,?,?,'queued')""", spec)
             self._event(db, key, "issue", {"role": ROLES[stage], "depends": list(depends)})
             return self._task(db, key)
+
+    def _has_protocol(self, db):
+        return db.execute("SELECT 1 FROM tasks WHERE stage='protocol'").fetchone() is not None
+
+    def _study(self, db, task):
+        """Resolve protocol by lineage. Legacy classification jobs have no protocol task."""
+        if task["stage"] == "holdout":
+            decision = self._freeze_decision(db, self._task(db, task["depends"][0]))
+            task = self._task(db, decision["depends"][0])
+        if task["stage"] not in {"baseline", "candidate"} or len(task["depends"]) != 1:
+            return None
+        upstream = self._task(db, task["depends"][0])
+        return upstream if upstream["stage"] == "protocol" else None
+
+    def _same_study(self, db, first, second):
+        p, q = self._study(db, first), self._study(db, second)
+        require((p is None and q is None) or (p and q and p["id"] == q["id"]),
+                "both models must use the same registered protocol")
+        return p
 
     def _freeze_decision(self, db, parent):
         """Resolve the selected full review back to its subset experiment evidence."""
@@ -267,15 +339,22 @@ class Ledger:
                         "auditor must be independent from upstream workers")
             for dep in t["depends"]:
                 p = self._task(db, dep)
-                require(p["status"] == "done", f"dependency not completed: {dep}")
+                complete = p["status"] == "done"
+                report_error = t["stage"] == "negative_report" and p["status"] == "execution_error"
+                require(complete or report_error, f"dependency not completed: {dep}")
+                if complete and p["result"].get("blocking_reason"):
+                    require(t["stage"] == "unblock", f"dependency is blocked: {dep}")
                 if (t["stage"] in {"ablation_plan", "selection", "full_evaluation"}
                         and p["stage"] in {"critique", "full_review"}):
                     require(p["result"]["verdict"] == "Good", "requires a Good candidate")
                 if t["stage"] == "full_evaluation":
                     require(t["model"] == self._comparison(db, p)["candidate_model"],
                             "model differs from accepted subset candidate")
-                if t["stage"] in {"critique", "full_review"}:
+                if t["stage"] in {"critique", "full_review", "evidence_review"}:
                     require(worker != p["worker"], "independent critic required")
+                if t["stage"] == "draft" and p["stage"] == "evidence_review":
+                    require(p["result"]["verdict"] != "Revise",
+                            "revise the source analysis before drafting")
                 if t["stage"] == "draft" and p["stage"] == "ablation_review":
                     require(p["result"]["verdict"] == "Good", "ablation review requires refinement")
                 if t["stage"] == "refinement" and p["stage"] in {"ablation_review", "meta_review"}:
@@ -315,8 +394,13 @@ class Ledger:
     def _comparison(self, db, task):
         require(task["stage"] == "critique", "not a validation comparison")
         parents = [self._task(db, dep) for dep in task["depends"]]
-        require(all(p["status"] == "done" for p in parents), "validation results incomplete")
+        require(all(p["status"] == "done" and not p["result"].get("blocking_reason") for p in parents),
+                "validation results incomplete or blocked")
         baseline, candidate = sorted(parents, key=lambda p:p["stage"])
+        protocol = self._same_study(db, baseline, candidate)
+        if protocol:
+            return measurements.comparison(self.directory, protocol["inputs"]["study_protocol"],
+                                           baseline, candidate)
         a, b = baseline["result"], candidate["result"]
         for k in ("data_sha256","protocol_sha256","split_sha256"):
             require(a[k] == b[k], f"incomparable validation runs: {k}")
@@ -334,6 +418,21 @@ class Ledger:
     def compare(self, key):
         with self._tx() as db:
             return self._comparison(db, self._task(db,key))
+
+    def _measured_receipt(self, db, task, receipt, protocol):
+        rows = measurements.observations(self.directory, protocol, task, receipt)
+        if task["stage"] == "holdout":
+            decision = self._freeze_decision(db, self._task(db, task["depends"][0]))
+            self._comparison(db, decision)
+            test_units = {row["unit"] for row in rows}
+            previous = db.execute("SELECT id FROM tasks WHERE status='done' AND "
+                                  "stage IN ('baseline','candidate','full_evaluation')")
+            for previous_row in previous:
+                result = self._task(db, previous_row["id"])["result"]
+                units = set(result.get("development_units", []))
+                units.update(row["unit"] for row in result.get("observations", []))
+                require(test_units.isdisjoint(units), "holdout and development observation units overlap")
+        return {**receipt, "observations": rows}
 
     def _check_experiment(self, db, t, r):
         require(r.get("model") == t["model"] and r.get("split") == t["split"], "model or split mismatch")
@@ -390,16 +489,30 @@ class Ledger:
 
     def submit(self, key, worker, result):
         require(isinstance(result, dict), "result must be a JSON object")
-        payload = packed(result)
         with self._tx() as db:
             t = self._task(db,key)
+            require(t["status"] in {"running", "done"} and t["worker"] == worker,
+                    "not the current worker")
+            study = self._study(db, t) if t["stage"] in EXPERIMENTS else None
+            blocked = "blocking_reason" in result
+            if blocked:
+                require(t["stage"] != "unblock" and measurements.text(result["blocking_reason"])
+                        and measurements.text(result.get("summary")) and result.get("evidence") == t["depends"],
+                        "supply a blocking reason, task summary, and upstream evidence")
+                require(not {"raw_artifact", "observations", "predictions", "verdict"}.intersection(result),
+                        "a blocking notice cannot also submit a scientific outcome")
+            if study and not blocked:
+                result = self._measured_receipt(db, t, result, study["inputs"]["study_protocol"])
+            payload = packed(result)
             if t["status"] == "done":
                 require(t["worker"] == worker and packed(t["result"]) == payload,
                         "submission conflicts with existing result")
                 return t
-            require(t["status"] == "running" and t["worker"] == worker, "not the current worker")
-            if t["stage"] in EXPERIMENTS:
-                self._check_experiment(db,t,result)
+            if blocked:
+                pass  # A blocker is a recorded work interruption, not a scientific outcome.
+            elif t["stage"] in EXPERIMENTS:
+                if not study:
+                    self._check_experiment(db,t,result)
             elif t["stage"] == "critique":
                 c = self._comparison(db,t)
                 require(result.get("verdict") == c["expected_verdict"], "verdict differs from rule")
@@ -416,19 +529,55 @@ class Ledger:
                         if t["stage"] == "ablation_run":
                             require(result.get("split") in {"validation", "full_development"},
                                     "use development data for diagnostic ablations")
+                if t["stage"] == "unblock":
+                    self._resume_blocked(db, t, result)
+                if t["stage"] == "protocol":
+                    measurements.validate_protocol(self.directory, t["inputs"]["study_protocol"])
                 if t["stage"] == "full_evaluation":
                     self._check_full_metrics(t, result)
+                    if self._has_protocol(db):
+                        units = result.get("development_units")
+                        require(isinstance(units, list) and units and all(measurements.text(u) for u in units)
+                                and len(set(units)) == len(units), "record all unique development unit IDs")
                 if t["stage"] == "selection":
-                    if any(self._task(db, dep)["stage"] == "full_review" for dep in t["depends"]):
+                    if self._has_protocol(db) or any(
+                            self._task(db, dep)["stage"] == "full_review" for dep in t["depends"]):
                         require(result.get("selected_review") in t["depends"],
-                                "identify the winning full_review by its task ID")
-                allowed = {"full_review": {"Good", "Engineer", "Bad"}, "meta_review": {"Accept","Refine"}, "ablation_review": {"Good","Refine"},
+                                "identify the winning review by its task ID")
+                if t["stage"] == "peer_review" and "verdict" in result:
+                    require(result["verdict"] in ("Accept", "Revise"), "invalid peer review verdict")
+                allowed = {"evidence_review": {"Supported", "Limited", "Revise"},
+                           "full_review": {"Good", "Engineer", "Bad"}, "meta_review": {"Accept","Refine"}, "ablation_review": {"Good","Refine"},
                            "audit": {"Pass","Fail"}}
                 if t["stage"] in allowed:
                     require(result.get("verdict") in allowed[t["stage"]], "invalid review verdict")
             db.execute("UPDATE tasks SET status='done',result=? WHERE id=?", (payload,key))
             self._event(db,key,"submit",{"worker":worker,"verdict":result.get("verdict")})
             return self._task(db,key)
+
+    def _resume_blocked(self, db, resolution_task, resolution):
+        original = self._task(db, resolution_task["depends"][0])
+        require(original["status"] == "done" and original["result"].get("blocking_reason"),
+                "the recorded task is no longer blocked")
+        require(resolution_task["inputs"].get("blocked_attempt", original["attempt"]) == original["attempt"],
+                "resolution belongs to a previous attempt")
+        require(measurements.text(resolution.get("resolution"))
+                and (resolution.get("artifacts") or resolution.get("sources")),
+                "include a resolution and the evidence used to verify it")
+        registered_hashes = resolution_task["inputs"].get("artifact_sha256")
+        if registered_hashes is not None:
+            require(registered_hashes == resolution.get("artifact_sha256"),
+                    "resolution evidence changed after registration")
+            measurements.verify_frozen(self.directory, {"frozen_files": registered_hashes})
+        for artifact in resolution.get("artifacts", []):
+            measurements.file_at(self.directory, artifact)
+        self._event(db, original["id"], "reopen_blocked", {
+            "attempt": original["attempt"], "previous_worker": original["worker"],
+            "previous_result": original["result"], "resolution_task": resolution_task["id"],
+            "resolution": resolution,
+        })
+        db.execute("UPDATE tasks SET status='queued',worker=NULL,result=NULL,error=NULL WHERE id=?",
+                   (original["id"],))
 
     def _snapshot(self, db):
         tasks = {r["id"]:self._task(db,r["id"]) for r in db.execute("SELECT id FROM tasks ORDER BY rowid")}
@@ -449,8 +598,11 @@ class Ledger:
             for key,t in state["tasks"].items():
                 folder = self.directory/"tasks"/key
                 atomic_json(folder/"task.json",{k:v for k,v in t.items() if k != "result"})
+                name = "decision.json" if t["stage"] in {"critique", "full_review"} else "result.json"
                 if t["result"] is not None:
-                    name = "decision.json" if t["stage"] in {"critique", "full_review"} else "result.json"
-                    atomic_json(folder/name,t["result"])
+                    atomic_json(folder/name, t["result"])
+                elif t["attempt"]:
+                    # Historical blocked receipts live in events. This view holds current results only.
+                    (folder/name).unlink(missing_ok=True)
             atomic_json(self.directory/"state.json",state)
         return self.directory/"state.json"

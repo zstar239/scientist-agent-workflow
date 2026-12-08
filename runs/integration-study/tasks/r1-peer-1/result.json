@@ -1,0 +1,44 @@
+{
+  "artifact_sha256": {},
+  "artifacts": [],
+  "comments": [
+    {
+      "finding": "The draft attributes the integration question to the user. The coordinator confirms that the maintainer chose it as the sole input for a workflow acceptance exercise. Readers could mistake an illustrative case for a real user commission.",
+      "id": "P1",
+      "location": "REPORT.md, opening paragraph",
+      "request": "Identify it as a maintainer-selected workflow demonstration, or remove the user attribution. Preserve the original registered research question, the fixed-panel scope and the numerical results.",
+      "severity": "minor",
+      "verification": "Read the revised opening and verify that the maintainer-selected example cannot be read as a real user commission."
+    }
+  ],
+  "evidence": [
+    "r1-draft"
+  ],
+  "needs_experiment": false,
+  "numerical_checks": {
+    "calls_per_estimate": 32,
+    "main_calls_per_method": 6144,
+    "main_gain_by_function": {
+      "arch": 0.037107531310189706,
+      "square": 0.03991669161593804,
+      "step037": 0.06837890625
+    },
+    "main_iid_mae": 0.05260657980629264,
+    "main_stratified_mae": 0.004138870080916724,
+    "main_unique_pairs": 192,
+    "method": "Independent row-by-row reconstruction from seed, integrand, exact integral and sampling rule for both methods on both groups. Every absolute error agreed to within 2.3e-15. Recomputed signed paired absolute-error gains on the original integral scale. All 14 local Markdown link occurrences resolve, checked protocol implementation and design hashes and both stress raw hashes.",
+    "paired_mean_gain": 0.04846770972537592,
+    "stress_calls_per_method": 2048,
+    "stress_iid_mae": 0.09116701448033344,
+    "stress_paired_gain": -0.010858089730283524,
+    "stress_stratified_mae": 0.10202510421061696,
+    "stress_unique_pairs": 64
+  },
+  "scope_assessment": "Good threshold 0.005 applies only to the main panel. Cosine phases are uniform in either sampling scheme and independent across nodes under ideal draws. The two estimates share a marginal law; the empirical ranking on 64 paired fixed seeds is descriptive. No confidence, generalization, or optimality claim is required to answer the registered question. Equal budgets refer to actual integrand calls; wall time, deterministic quadrature, other functions and budgets are outside the design.",
+  "source_assessment": "Haber (1966), A Modified Monte-Carlo Quadrature, describes geometric stratification and an equal-sample-size variance comparison. The report appropriately treats its fixed-panel absolute-error numbers as a new measurement of an established method.",
+  "sources": [
+    "https://doi.org/10.2307/2003589"
+  ],
+  "summary": "The numerical and analytical findings are reproducible. A minor correction to the provenance of the study question is required before accepting the report.",
+  "verdict": "Revise"
+}

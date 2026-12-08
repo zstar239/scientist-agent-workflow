@@ -1,0 +1,17 @@
+{
+  "id": "r1-ablation-plan",
+  "stage": "ablation_plan",
+  "model": null,
+  "split": null,
+  "depends": [
+    "r1-selection"
+  ],
+  "inputs": {
+    "assignment": "Design a test of the proposed mechanism, with a control or sensitivity analysis."
+  },
+  "status": "done",
+  "worker": "stress-planner",
+  "error": null,
+  "attempt": 1,
+  "role": "ablation_planner"
+}

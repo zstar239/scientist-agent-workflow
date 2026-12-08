@@ -1,0 +1,34 @@
+{
+  "artifact_sha256": {},
+  "artifacts": [],
+  "decision": "Proceed as an implementation replication with a boundary diagnostic. No methodological novelty asserted.",
+  "evidence": [
+    "hypotheses",
+    "scope"
+  ],
+  "method_comparison": {
+    "boundary": "For the selected cosine every stratum traverses one full cycle. Its conditional value distribution equals the marginal iid distribution, yielding identical estimator distributions under ideal independent uniforms at N=32. This algebraic equality illustrates a case consistent with theorem 1. Finite paired results need not agree. The fixed-N case does not test the asymptotic rate for a fixed function.",
+    "iid_uniform": "Haber section 1 defines the same reference method.",
+    "main_panel": "The three-function, 32-call, 64-seed MAE threshold is a new protocol choice in this run. Haber reported four-dimensional examples and variance theory. No claim of literature priority for the panel or of a guaranteed MAE threshold.",
+    "stratified_uniform": "Haber section 2 defines the same candidate. Section 3 theorem 1 compares equal-budget variances including equality when cell means coincide."
+  },
+  "search": {
+    "date": "2026-12-08",
+    "query": [
+      "Haber modified monte carlo quadrature 1966 jittered stratified sampling pdf 10.2307/2003589",
+      "antithetic variates Monte Carlo integration Hammersley Morton 1956 stratified midpoint complementary sampling quadrature Haber modified Monte Carlo quadrature II"
+    ],
+    "scope": "Targeted original-paper search and inspection of sections 1-4. Exact prior art established for both estimator definitions. No exhaustive search for identical benchmark functions or seeds."
+  },
+  "sources": [
+    {
+      "title": "Seymour Haber (1966), A Modified Monte-Carlo Quadrature, Mathematics of Computation 20, 361-368, sections 1-4.",
+      "url": "https://doi.org/10.2307/2003589"
+    },
+    {
+      "title": "Original paper scan, pp. 362-363 (methods and proof), pp. 366-367 (experiments)",
+      "url": "https://electronicsandbooks.com/edt/manual/Magazine/M/Mathematics%20of%20Computation/1960-2002/pdf/1966_v020_n095/2003589.pdf"
+    }
+  ],
+  "summary": "Computational replication and boundary check. Haber (1966) gives the exact equal-cell sampling rule and a variance comparison with crude iid sampling. This study evaluates a prespecified finite-panel MAE target and an analytic grid-frequency equality case."
+}

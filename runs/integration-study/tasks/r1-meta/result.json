@@ -1,0 +1,24 @@
+{
+  "artifact_sha256": {},
+  "artifacts": [],
+  "checks": [
+    "Read the two reviews, the rebuttal, the final text, the frozen protocol, the main comparison and the mechanism critique. Only the opening line of body text differs from the initial report. It now explicitly identifies the maintainer as selecting this question.",
+    "Ran the frozen implementation read-only for both methods and both groups. All 512 stored observation rows matched exactly on rerun. Pair identifiers are unique and match between methods within each group. Each row used exactly 32 evaluations. The design, implementation and revised manuscript SHA-256 hashes match their registrations. The local report links resolve.",
+    "The recomputed paired absolute-error gains are 0.03991669161593804 for square, 0.037107531310189706 for arch, and 0.06837890625 for step. The main-panel pooled gain of 0.04846770972537592 on 192 pairs exceeds the preregistered 0.005 cutoff. Costs were 6144 evaluations per method.",
+    "The separate cosine diagnostic yielded IID MAE 0.09116701448033344 and stratified MAE 0.10202510421061696 on 64 pairs, with 2048 evaluations per method. A whole cycle in every stratum gives identical marginal cosine distributions, and independence of draws gives equal laws for the estimator. Pairing through shared seeds does not force the estimates to agree for each seed.",
+    "Haber (1966), sections 2 and 3, describe geometric stratification and comparison with simple Monte Carlo for equal numbers of evaluations. The manuscript clearly identifies the present computation as a replication of a known sampling rule."
+  ],
+  "evidence": [
+    "r1-revision-1",
+    "r1-peer-2"
+  ],
+  "needs_experiment": false,
+  "outstanding_issues": [],
+  "required_changes": [],
+  "scope": "Three named functions, 64 prespecified seeds for each, a single budget, and a separate grid-frequency cosine. No holdout, timing, general population MAE or significance test was part of the frozen design. The paper draws no such conclusions.",
+  "sources": [
+    "https://doi.org/10.2307/2003589"
+  ],
+  "summary": "Accept the revised report for this workflow demonstration. The paired evidence answers the fixed-panel question and the cosine derivation establishes its stated boundary. P1 on topic provenance was resolved in the revised opening and verified on second review.",
+  "verdict": "Accept"
+}

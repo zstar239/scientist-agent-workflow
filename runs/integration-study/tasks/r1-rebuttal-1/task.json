@@ -1,0 +1,17 @@
+{
+  "id": "r1-rebuttal-1",
+  "stage": "rebuttal_plan",
+  "model": null,
+  "split": null,
+  "depends": [
+    "r1-peer-1"
+  ],
+  "inputs": {
+    "assignment": "Map each concern to evidence; set needs_experiment true or false."
+  },
+  "status": "done",
+  "worker": "integration-writer",
+  "error": null,
+  "attempt": 1,
+  "role": "rebuttal_planner"
+}

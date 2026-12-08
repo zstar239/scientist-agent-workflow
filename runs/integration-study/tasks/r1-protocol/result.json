@@ -1,0 +1,14 @@
+{
+  "artifact_sha256": {
+    "artifacts/design.json": "3ebfe70c0c5fe6d5ff05bf5a3bde4d722cca73d556f6908206f55eb378ff6fcf",
+    "artifacts/integration.py": "6a97930b22477adc384f6cb8da36f918aa5cb0f294b7a29def5e5aa6993f993b"
+  },
+  "artifacts": [
+    "artifacts/design.json",
+    "artifacts/integration.py"
+  ],
+  "evidence": [
+    "novelty"
+  ],
+  "summary": "One independent uniform draw per equal-width stratum will reduce pooled mean absolute error by at least 0.005 relative to iid uniform sampling on the main panel. For the grid-frequency cosine, the two estimates instead have the same distribution."
+}

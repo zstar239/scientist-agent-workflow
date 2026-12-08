@@ -1,0 +1,15 @@
+{
+  "id": "r1-candidate-1",
+  "stage": "candidate",
+  "model": "stratified_uniform",
+  "split": "validation",
+  "depends": [
+    "r1-protocol"
+  ],
+  "inputs": {},
+  "status": "done",
+  "worker": "strata-engineer",
+  "error": null,
+  "attempt": 1,
+  "role": "experiment_engineer"
+}

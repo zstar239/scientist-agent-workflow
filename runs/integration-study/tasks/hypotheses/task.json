@@ -1,0 +1,17 @@
+{
+  "id": "hypotheses",
+  "stage": "hypothesis",
+  "model": null,
+  "split": null,
+  "depends": [
+    "verify"
+  ],
+  "inputs": {
+    "assignment": "Propose testable hypotheses and the comparisons capable of falsifying them."
+  },
+  "status": "done",
+  "worker": "hypothesis-researcher",
+  "error": null,
+  "attempt": 1,
+  "role": "hypothesis_generator"
+}
