@@ -1,0 +1,24 @@
+{
+  "id": "ablation",
+  "stage": "ablation_plan",
+  "model": null,
+  "split": null,
+  "depends": [
+    "judge"
+  ],
+  "inputs": {
+    "development_evidence": [
+      "baseline",
+      "candidate",
+      "judge"
+    ],
+    "mode": "diagnostic",
+    "purpose": "propose component comparisons on development data only",
+    "split": "validation"
+  },
+  "status": "queued",
+  "worker": null,
+  "error": null,
+  "attempt": 0,
+  "role": "ablation_planner"
+}

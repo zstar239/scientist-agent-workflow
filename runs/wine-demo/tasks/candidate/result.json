@@ -1,0 +1,195 @@
+{
+  "accuracy": 0.9722222222222222,
+  "code_sha256": "06b31ad9b781b53249185f345b4b86cf4cbac3eeb29546de78ccf004879cd744",
+  "correct": 35,
+  "data_sha256": "6be6b1203f3d51df0b553a70e57b8a723cd405683958204f96d23d7cd6aea659",
+  "model": "scaled_centroid",
+  "predictions": [
+    {
+      "row_id": 5,
+      "y_pred": 1,
+      "y_true": 1
+    },
+    {
+      "row_id": 10,
+      "y_pred": 1,
+      "y_true": 1
+    },
+    {
+      "row_id": 13,
+      "y_pred": 1,
+      "y_true": 1
+    },
+    {
+      "row_id": 14,
+      "y_pred": 1,
+      "y_true": 1
+    },
+    {
+      "row_id": 27,
+      "y_pred": 1,
+      "y_true": 1
+    },
+    {
+      "row_id": 32,
+      "y_pred": 1,
+      "y_true": 1
+    },
+    {
+      "row_id": 47,
+      "y_pred": 1,
+      "y_true": 1
+    },
+    {
+      "row_id": 50,
+      "y_pred": 1,
+      "y_true": 1
+    },
+    {
+      "row_id": 51,
+      "y_pred": 1,
+      "y_true": 1
+    },
+    {
+      "row_id": 55,
+      "y_pred": 1,
+      "y_true": 1
+    },
+    {
+      "row_id": 56,
+      "y_pred": 1,
+      "y_true": 1
+    },
+    {
+      "row_id": 59,
+      "y_pred": 1,
+      "y_true": 1
+    },
+    {
+      "row_id": 71,
+      "y_pred": 2,
+      "y_true": 2
+    },
+    {
+      "row_id": 78,
+      "y_pred": 2,
+      "y_true": 2
+    },
+    {
+      "row_id": 99,
+      "y_pred": 2,
+      "y_true": 2
+    },
+    {
+      "row_id": 103,
+      "y_pred": 2,
+      "y_true": 2
+    },
+    {
+      "row_id": 104,
+      "y_pred": 2,
+      "y_true": 2
+    },
+    {
+      "row_id": 107,
+      "y_pred": 2,
+      "y_true": 2
+    },
+    {
+      "row_id": 111,
+      "y_pred": 2,
+      "y_true": 2
+    },
+    {
+      "row_id": 112,
+      "y_pred": 2,
+      "y_true": 2
+    },
+    {
+      "row_id": 114,
+      "y_pred": 2,
+      "y_true": 2
+    },
+    {
+      "row_id": 119,
+      "y_pred": 3,
+      "y_true": 2
+    },
+    {
+      "row_id": 121,
+      "y_pred": 2,
+      "y_true": 2
+    },
+    {
+      "row_id": 123,
+      "y_pred": 2,
+      "y_true": 2
+    },
+    {
+      "row_id": 126,
+      "y_pred": 2,
+      "y_true": 2
+    },
+    {
+      "row_id": 130,
+      "y_pred": 2,
+      "y_true": 2
+    },
+    {
+      "row_id": 133,
+      "y_pred": 3,
+      "y_true": 3
+    },
+    {
+      "row_id": 142,
+      "y_pred": 3,
+      "y_true": 3
+    },
+    {
+      "row_id": 143,
+      "y_pred": 3,
+      "y_true": 3
+    },
+    {
+      "row_id": 155,
+      "y_pred": 3,
+      "y_true": 3
+    },
+    {
+      "row_id": 158,
+      "y_pred": 3,
+      "y_true": 3
+    },
+    {
+      "row_id": 161,
+      "y_pred": 3,
+      "y_true": 3
+    },
+    {
+      "row_id": 165,
+      "y_pred": 3,
+      "y_true": 3
+    },
+    {
+      "row_id": 166,
+      "y_pred": 3,
+      "y_true": 3
+    },
+    {
+      "row_id": 168,
+      "y_pred": 3,
+      "y_true": 3
+    },
+    {
+      "row_id": 172,
+      "y_pred": 3,
+      "y_true": 3
+    }
+  ],
+  "protocol_sha256": "7e626e49194c54700801ab3d0cc301bafde700ac7f19387063cdde62fafd2bad",
+  "python_version": "3.14.7",
+  "split": "validation",
+  "split_sha256": "9251f57de566c1785ab6a5dcf64f6d2da39e7c69a6e8fc426c94926dd3f4dd50",
+  "total": 36,
+  "train_total": 106
+}

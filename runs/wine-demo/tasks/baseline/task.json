@@ -1,0 +1,18 @@
+{
+  "id": "baseline",
+  "stage": "baseline",
+  "model": "raw_centroid",
+  "split": "validation",
+  "depends": [],
+  "inputs": {
+    "entrypoint": "examples.wine.experiment.evaluate",
+    "max_successful_submissions": 1,
+    "protocol": "examples/wine/protocol.json",
+    "question": "Does fitting a feature scale on training data improve nearest-centroid cultivar classification on UCI Wine?"
+  },
+  "status": "done",
+  "worker": "wine_baseline",
+  "error": null,
+  "attempt": 1,
+  "role": "experiment_engineer"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "holdout",
+  "stage": "holdout",
+  "model": "scaled_centroid",
+  "split": "test",
+  "depends": [
+    "judge"
+  ],
+  "inputs": {
+    "protocol": "examples/wine/protocol.json",
+    "purpose": "final report only; freeze selected model"
+  },
+  "status": "done",
+  "worker": "wine_holdout",
+  "error": null,
+  "attempt": 1,
+  "role": "experiment_engineer"
+}

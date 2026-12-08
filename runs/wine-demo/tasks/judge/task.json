@@ -1,0 +1,21 @@
+{
+  "id": "judge",
+  "stage": "critique",
+  "model": null,
+  "split": null,
+  "depends": [
+    "baseline",
+    "candidate"
+  ],
+  "inputs": {
+    "bad_delta": -0.03,
+    "good_delta": 0.03,
+    "metric": "accuracy",
+    "protocol": "examples/wine/protocol.json"
+  },
+  "status": "done",
+  "worker": "wine_judge",
+  "error": null,
+  "attempt": 1,
+  "role": "experiment_critic"
+}

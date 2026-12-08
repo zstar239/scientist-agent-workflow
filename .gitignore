@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+dist/
+runs/*
+!runs/wine-demo/
+*.sqlite-wal
+*.sqlite-shm
+*.db-wal
+*.db-shm
+.env
+.venv/

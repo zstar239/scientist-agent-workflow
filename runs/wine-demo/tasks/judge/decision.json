@@ -1,0 +1,12 @@
+{
+  "baseline_correct": 25,
+  "candidate_correct": 35,
+  "delta": 0.2777777777777778,
+  "evidence": [
+    "baseline",
+    "candidate"
+  ],
+  "reason": "Matched all 36 validation row IDs and true labels, training size, and data, protocol, code and split fingerprints. Recounted 25/36 correct for raw_centroid and 35/36 for scaled_centroid (11 gained, 1 lost). Accuracy increased by 0.277778 against a preregistered Good threshold of 0.03.",
+  "total": 36,
+  "verdict": "Good"
+}

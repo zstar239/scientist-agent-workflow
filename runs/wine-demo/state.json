@@ -1,0 +1,873 @@
+{
+  "schema_version": 1,
+  "pins": {
+    "protocol_sha256": "7e626e49194c54700801ab3d0cc301bafde700ac7f19387063cdde62fafd2bad",
+    "code_sha256": "06b31ad9b781b53249185f345b4b86cf4cbac3eeb29546de78ccf004879cd744",
+    "data_sha256": "6be6b1203f3d51df0b553a70e57b8a723cd405683958204f96d23d7cd6aea659"
+  },
+  "tasks": {
+    "baseline": {
+      "id": "baseline",
+      "stage": "baseline",
+      "model": "raw_centroid",
+      "split": "validation",
+      "depends": [],
+      "inputs": {
+        "entrypoint": "examples.wine.experiment.evaluate",
+        "max_successful_submissions": 1,
+        "protocol": "examples/wine/protocol.json",
+        "question": "Does fitting a feature scale on training data improve nearest-centroid cultivar classification on UCI Wine?"
+      },
+      "status": "done",
+      "worker": "wine_baseline",
+      "result": {
+        "accuracy": 0.6944444444444444,
+        "code_sha256": "06b31ad9b781b53249185f345b4b86cf4cbac3eeb29546de78ccf004879cd744",
+        "correct": 25,
+        "data_sha256": "6be6b1203f3d51df0b553a70e57b8a723cd405683958204f96d23d7cd6aea659",
+        "model": "raw_centroid",
+        "predictions": [
+          {
+            "row_id": 5,
+            "y_pred": 3,
+            "y_true": 1
+          },
+          {
+            "row_id": 10,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 13,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 14,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 27,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 32,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 47,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 50,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 51,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 55,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 56,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 59,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 71,
+            "y_pred": 1,
+            "y_true": 2
+          },
+          {
+            "row_id": 78,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 99,
+            "y_pred": 3,
+            "y_true": 2
+          },
+          {
+            "row_id": 103,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 104,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 107,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 111,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 112,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 114,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 119,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 121,
+            "y_pred": 3,
+            "y_true": 2
+          },
+          {
+            "row_id": 123,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 126,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 130,
+            "y_pred": 3,
+            "y_true": 2
+          },
+          {
+            "row_id": 133,
+            "y_pred": 2,
+            "y_true": 3
+          },
+          {
+            "row_id": 142,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 143,
+            "y_pred": 2,
+            "y_true": 3
+          },
+          {
+            "row_id": 155,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 158,
+            "y_pred": 1,
+            "y_true": 3
+          },
+          {
+            "row_id": 161,
+            "y_pred": 2,
+            "y_true": 3
+          },
+          {
+            "row_id": 165,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 166,
+            "y_pred": 2,
+            "y_true": 3
+          },
+          {
+            "row_id": 168,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 172,
+            "y_pred": 2,
+            "y_true": 3
+          }
+        ],
+        "protocol_sha256": "7e626e49194c54700801ab3d0cc301bafde700ac7f19387063cdde62fafd2bad",
+        "python_version": "3.14.7",
+        "split": "validation",
+        "split_sha256": "9251f57de566c1785ab6a5dcf64f6d2da39e7c69a6e8fc426c94926dd3f4dd50",
+        "total": 36,
+        "train_total": 106
+      },
+      "error": null,
+      "attempt": 1,
+      "role": "experiment_engineer"
+    },
+    "candidate": {
+      "id": "candidate",
+      "stage": "candidate",
+      "model": "scaled_centroid",
+      "split": "validation",
+      "depends": [],
+      "inputs": {
+        "entrypoint": "examples.wine.experiment.evaluate",
+        "max_successful_submissions": 1,
+        "protocol": "examples/wine/protocol.json",
+        "question": "Does fitting a feature scale on training data improve nearest-centroid cultivar classification on UCI Wine?"
+      },
+      "status": "done",
+      "worker": "wine_candidate",
+      "result": {
+        "accuracy": 0.9722222222222222,
+        "code_sha256": "06b31ad9b781b53249185f345b4b86cf4cbac3eeb29546de78ccf004879cd744",
+        "correct": 35,
+        "data_sha256": "6be6b1203f3d51df0b553a70e57b8a723cd405683958204f96d23d7cd6aea659",
+        "model": "scaled_centroid",
+        "predictions": [
+          {
+            "row_id": 5,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 10,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 13,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 14,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 27,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 32,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 47,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 50,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 51,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 55,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 56,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 59,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 71,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 78,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 99,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 103,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 104,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 107,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 111,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 112,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 114,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 119,
+            "y_pred": 3,
+            "y_true": 2
+          },
+          {
+            "row_id": 121,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 123,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 126,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 130,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 133,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 142,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 143,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 155,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 158,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 161,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 165,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 166,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 168,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 172,
+            "y_pred": 3,
+            "y_true": 3
+          }
+        ],
+        "protocol_sha256": "7e626e49194c54700801ab3d0cc301bafde700ac7f19387063cdde62fafd2bad",
+        "python_version": "3.14.7",
+        "split": "validation",
+        "split_sha256": "9251f57de566c1785ab6a5dcf64f6d2da39e7c69a6e8fc426c94926dd3f4dd50",
+        "total": 36,
+        "train_total": 106
+      },
+      "error": null,
+      "attempt": 1,
+      "role": "experiment_engineer"
+    },
+    "judge": {
+      "id": "judge",
+      "stage": "critique",
+      "model": null,
+      "split": null,
+      "depends": [
+        "baseline",
+        "candidate"
+      ],
+      "inputs": {
+        "bad_delta": -0.03,
+        "good_delta": 0.03,
+        "metric": "accuracy",
+        "protocol": "examples/wine/protocol.json"
+      },
+      "status": "done",
+      "worker": "wine_judge",
+      "result": {
+        "baseline_correct": 25,
+        "candidate_correct": 35,
+        "delta": 0.2777777777777778,
+        "evidence": [
+          "baseline",
+          "candidate"
+        ],
+        "reason": "Matched all 36 validation row IDs and true labels, training size, and data, protocol, code and split fingerprints. Recounted 25/36 correct for raw_centroid and 35/36 for scaled_centroid (11 gained, 1 lost). Accuracy increased by 0.277778 against a preregistered Good threshold of 0.03.",
+        "total": 36,
+        "verdict": "Good"
+      },
+      "error": null,
+      "attempt": 1,
+      "role": "experiment_critic"
+    },
+    "holdout": {
+      "id": "holdout",
+      "stage": "holdout",
+      "model": "scaled_centroid",
+      "split": "test",
+      "depends": [
+        "judge"
+      ],
+      "inputs": {
+        "protocol": "examples/wine/protocol.json",
+        "purpose": "final report only; freeze selected model"
+      },
+      "status": "done",
+      "worker": "wine_holdout",
+      "result": {
+        "accuracy": 0.9444444444444444,
+        "code_sha256": "06b31ad9b781b53249185f345b4b86cf4cbac3eeb29546de78ccf004879cd744",
+        "correct": 34,
+        "data_sha256": "6be6b1203f3d51df0b553a70e57b8a723cd405683958204f96d23d7cd6aea659",
+        "model": "scaled_centroid",
+        "predictions": [
+          {
+            "row_id": 4,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 7,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 12,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 16,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 19,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 21,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 24,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 25,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 43,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 44,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 53,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 54,
+            "y_pred": 1,
+            "y_true": 1
+          },
+          {
+            "row_id": 63,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 70,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 82,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 84,
+            "y_pred": 3,
+            "y_true": 2
+          },
+          {
+            "row_id": 86,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 87,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 88,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 91,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 105,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 110,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 122,
+            "y_pred": 1,
+            "y_true": 2
+          },
+          {
+            "row_id": 125,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 128,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 129,
+            "y_pred": 2,
+            "y_true": 2
+          },
+          {
+            "row_id": 137,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 141,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 146,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 147,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 152,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 156,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 170,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 173,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 176,
+            "y_pred": 3,
+            "y_true": 3
+          },
+          {
+            "row_id": 178,
+            "y_pred": 3,
+            "y_true": 3
+          }
+        ],
+        "protocol_sha256": "7e626e49194c54700801ab3d0cc301bafde700ac7f19387063cdde62fafd2bad",
+        "python_version": "3.14.7",
+        "split": "test",
+        "split_sha256": "4cb5cef207a7e56c345127b3942af675d9fc75a73f275a1379b4ea541cad5b5c",
+        "total": 36,
+        "train_total": 106
+      },
+      "error": null,
+      "attempt": 1,
+      "role": "experiment_engineer"
+    },
+    "ablation": {
+      "id": "ablation",
+      "stage": "ablation_plan",
+      "model": null,
+      "split": null,
+      "depends": [
+        "judge"
+      ],
+      "inputs": {
+        "development_evidence": [
+          "baseline",
+          "candidate",
+          "judge"
+        ],
+        "mode": "diagnostic",
+        "purpose": "propose component comparisons on development data only",
+        "split": "validation"
+      },
+      "status": "queued",
+      "worker": null,
+      "result": null,
+      "error": null,
+      "attempt": 0,
+      "role": "ablation_planner"
+    }
+  },
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-12-08T02:37:45.731023+00:00",
+      "task": null,
+      "action": "pin",
+      "detail": {
+        "protocol_sha256": "7e626e49194c54700801ab3d0cc301bafde700ac7f19387063cdde62fafd2bad"
+      }
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-08T02:37:45.731113+00:00",
+      "task": null,
+      "action": "pin",
+      "detail": {
+        "code_sha256": "06b31ad9b781b53249185f345b4b86cf4cbac3eeb29546de78ccf004879cd744"
+      }
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-08T02:37:45.731133+00:00",
+      "task": null,
+      "action": "pin",
+      "detail": {
+        "data_sha256": "6be6b1203f3d51df0b553a70e57b8a723cd405683958204f96d23d7cd6aea659"
+      }
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-08T02:37:45.736214+00:00",
+      "task": "baseline",
+      "action": "issue",
+      "detail": {
+        "depends": [],
+        "role": "experiment_engineer"
+      }
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-08T02:37:45.741100+00:00",
+      "task": "candidate",
+      "action": "issue",
+      "detail": {
+        "depends": [],
+        "role": "experiment_engineer"
+      }
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-08T02:38:07.715786+00:00",
+      "task": "baseline",
+      "action": "claim",
+      "detail": {
+        "attempt": 1,
+        "worker": "wine_baseline"
+      }
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-08T02:38:07.722213+00:00",
+      "task": "baseline",
+      "action": "submit",
+      "detail": {
+        "verdict": null,
+        "worker": "wine_baseline"
+      }
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-08T02:38:14.770529+00:00",
+      "task": "candidate",
+      "action": "claim",
+      "detail": {
+        "attempt": 1,
+        "worker": "wine_candidate"
+      }
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-08T02:38:14.778124+00:00",
+      "task": "candidate",
+      "action": "submit",
+      "detail": {
+        "verdict": null,
+        "worker": "wine_candidate"
+      }
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-08T02:38:40.256646+00:00",
+      "task": "judge",
+      "action": "issue",
+      "detail": {
+        "depends": [
+          "baseline",
+          "candidate"
+        ],
+        "role": "experiment_critic"
+      }
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-08T02:39:32.295028+00:00",
+      "task": "judge",
+      "action": "claim",
+      "detail": {
+        "attempt": 1,
+        "worker": "wine_judge"
+      }
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-08T02:39:32.301067+00:00",
+      "task": "judge",
+      "action": "submit",
+      "detail": {
+        "verdict": "Good",
+        "worker": "wine_judge"
+      }
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-08T02:40:15.258243+00:00",
+      "task": "holdout",
+      "action": "issue",
+      "detail": {
+        "depends": [
+          "judge"
+        ],
+        "role": "experiment_engineer"
+      }
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-08T02:40:47.418416+00:00",
+      "task": "holdout",
+      "action": "claim",
+      "detail": {
+        "attempt": 1,
+        "worker": "wine_holdout"
+      }
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-08T02:40:47.426326+00:00",
+      "task": "holdout",
+      "action": "submit",
+      "detail": {
+        "verdict": null,
+        "worker": "wine_holdout"
+      }
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-08T02:41:41.944843+00:00",
+      "task": "ablation",
+      "action": "issue",
+      "detail": {
+        "depends": [
+          "judge"
+        ],
+        "role": "ablation_planner"
+      }
+    }
+  ]
+}
